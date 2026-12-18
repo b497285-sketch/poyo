@@ -318,7 +318,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .tailwag{transform-origin:8% 82%;animation:tailwag 1.7s ease-in-out infinite}
 @keyframes tailwag{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(7deg)}}
 .earwig{transform-origin:50% 92%;animation:earwig 3.4s ease-in-out infinite}
-@keyframes earwig{0%,82%,100%{transform:rotate(0)}88%{transform:rotate(-7deg)}94%{transform:rotate(5deg)}}
+@keyframes earwig{0%,82%,100%{transform:rotate(0)}88%{transform:rotate(-3deg)}94%{transform:rotate(2.5deg)}}
 .finwave{transform-origin:6% 50%;animation:finwave 1.5s ease-in-out infinite}
 @keyframes finwave{0%,100%{transform:rotate(-5deg) scaleX(1)}50%{transform:rotate(6deg) scaleX(.94)}}
 .legwave{transform-origin:50% 4%;animation:legwave 1.9s ease-in-out infinite}
@@ -403,9 +403,31 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .stdots span{width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid #ffd1e3}
 .stdots span.on{background:#ff8fb1;border-color:#ff8fb1}
 .stkeep{font-size:74px;line-height:1.25;animation:dance 1.2s}
+.stcard{min-height:104px;cursor:pointer}
+.ststamp{position:absolute;right:8px;top:6px;width:88px;height:88px;border:4px solid #ff8fb1;border-radius:50%;color:#ff5a8a;background:rgba(255,255,255,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;transform:rotate(12deg);animation:stampIn .45s cubic-bezier(.2,1.6,.4,1);box-shadow:0 4px 0 rgba(255,143,177,.35);z-index:3;pointer-events:none}
+.ststamp b{font-size:15px;line-height:1.15}
+.ststamp span{font-size:27px;line-height:1.15}
+@keyframes stampIn{0%{transform:scale(2.4) rotate(-14deg);opacity:0}60%{transform:scale(.92) rotate(14deg);opacity:1}100%{transform:scale(1) rotate(12deg)}}
+.sheetstamp{margin-left:auto;flex:none;border:3px solid #ff8fb1;color:#ff5a8a;background:#fff5f9;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:900;transform:rotate(-6deg)}
+.stheart{position:absolute;font-size:26px;pointer-events:none;animation:stheartUp 1.2s ease-out forwards;z-index:4}
+@keyframes stheartUp{0%{transform:translateY(10px) scale(.6);opacity:0}25%{opacity:1}100%{transform:translateY(-90px) scale(1.25) rotate(10deg);opacity:0}}
 .keepgrid{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}
 .keepchip{background:#fffaf0;border:2px solid #ffe1a8;border-radius:999px;padding:6px 11px;font-size:13px;font-weight:800}
 .keepchip.lock{opacity:.5;filter:grayscale(1)}
+
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:8px 0}
+.calcell{background:#fff5f9;border:2px solid #ffd1e3;border-radius:12px;padding:5px 0;text-align:center;font-size:11px;font-weight:800;opacity:.55}
+.calcell i{display:block;font-style:normal;font-size:16px;line-height:1.2}
+.calcell.on{opacity:1;background:#ffe9f1;border-color:#ff8fb1}
+.calcell.mile{outline:3px solid #ffd36b;opacity:1}
+.calcell.got{background:#e9f9ef;border-color:#8fdcb8}
+#snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1;display:none}
+#snow.on{display:block}
+#snow span{position:absolute;top:-30px;color:#fff;text-shadow:0 1px 3px rgba(120,160,220,.8);animation:snowfall linear infinite}
+@keyframes snowfall{to{transform:translateY(560px) rotate(160deg)}}
+.photoframe{background:#fff;border:4px solid #ffd1e3;border-radius:22px;padding:8px;box-shadow:0 5px 0 #ffd1e3;margin:8px 0}
+.photoframe svg{width:100%;display:block;border-radius:14px}
+.sysrow{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 0}
 .stampcard{display:flex;gap:5px;justify-content:center;margin:8px 0}
 .stamp{flex:1;max-width:54px;background:#fff5f9;border:2px solid #ffd1e3;border-radius:14px;padding:6px 0;text-align:center;font-size:11px;font-weight:800}
 .stamp i{display:block;font-style:normal;font-size:20px;line-height:1.2}
@@ -423,7 +445,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
  </div>
  <button id="misbar" aria-label="ミッション"></button>
  <div id="room">
-  <div id="wall"></div><div id="floor"></div><div id="tod"></div><div id="season"></div><div id="sun">☀️</div>
+  <div id="wall"></div><div id="floor"></div><div id="tod"></div><div id="season"></div><div id="snow"></div><div id="sun">☀️</div>
   <div class="slot" id="sl_rug"></div><div class="slot" id="sl_gar"></div><div class="slot" id="sl_wl"></div><div class="slot" id="sl_lf"></div><div class="slot" id="sl_rt"></div><div class="slot" id="sl_bed"></div><div class="cutecloud" style="left:6%;top:22%">☁️</div><div class="cutecloud" style="right:7%;top:30%;animation-delay:1.2s">🌸</div>
   <div id="placed"></div><div id="placedF"></div><button id="reqpill" style="display:none"></button><div id="arrangebar"></div>
   <div id="pet" role="button" tabindex="0" aria-label="ペットを タッチ"></div>
@@ -511,7 +533,7 @@ var SPECIALS={
  kirin:{i:'🦒',t:'くび のばし',anim:'sway',say:'くびを のばして たかい はっぱを パクリ！',puff:'🌿'},
  uchu:{i:'🛸',t:'UFO ふわふわ',anim:'spin',say:'ピコピコ！ UFOで ふわふわ およいだよ！',puff:'✨'},
  upa:{i:'🫧',t:'えら ふりふり ダンス',anim:'wave',say:'えらを ふりふり！ みずの ダンスだよ！',puff:'🫧'}};
-function def(){return{name:'',animal:'',stage:0,taps:0,gp:0,form:'',fav:Math.floor(Math.random()*FOODS.length),seen:[],n:{f:3,c:3,e:3,m:3},ts:Date.now(),stars:5,aff:0,own:{},wear:{hat:'',face:'',neck:'',body:'',hand:''},wearPos:{hat:[0,0],face:[0,0],neck:[0,0],body:[0,0],hand:[0,0]},coords:[null,null,null],petX:50,placed:null,room:{wall:0,floor:0,wl:'',lf:'',rt:'',rug:'',gar:'',bed:''},acts:{f:0,c:0,p:0},day:{d:'',f:0,c:0,p:0,s:0,story:0},days:[],mins:{d:'',s:0},book:[],lvB:3,seqC:2,sleep:false,shiny:false,tt:0,mis:{d:'',f:0,c:0,g:0,x:0,r:0,d2:0,a:0,q:0,all:0},tre:{forest:[],sea:[],cloud:[],star:[],snow:[],candy:[],lake:[]},stats:{feed:0,bath:0,game:0,explore:0,rub:0,dress:0,room:0,friend:0,request:0,story:0},questDone:[],best:{},streak:1,req:{d:'',k:'',n:0,done:0},met:[],friends:[],growthLog:[],dexSeen:[],story:{read:{},keep:[]},uid:makeUid()}}
+function def(){return{name:'',animal:'',stage:0,taps:0,gp:0,form:'',fav:Math.floor(Math.random()*FOODS.length),seen:[],n:{f:3,c:3,e:3,m:3},ts:Date.now(),stars:5,aff:0,own:{},wear:{hat:'',face:'',neck:'',body:'',hand:''},wearPos:{hat:[0,0],face:[0,0],neck:[0,0],body:[0,0],hand:[0,0]},coords:[null,null,null],petX:50,placed:null,room:{wall:0,floor:0,wl:'',lf:'',rt:'',rug:'',gar:'',bed:''},acts:{f:0,c:0,p:0},day:{d:'',f:0,c:0,p:0,s:0,story:0},days:[],mins:{d:'',s:0},book:[],lvB:3,seqC:2,sleep:false,shiny:false,tt:0,mis:{d:'',f:0,c:0,g:0,x:0,r:0,d2:0,a:0,q:0,all:0},tre:{forest:[],sea:[],cloud:[],star:[],snow:[],candy:[],lake:[]},stats:{feed:0,bath:0,game:0,explore:0,rub:0,dress:0,room:0,friend:0,request:0,story:0},questDone:[],best:{},streak:1,req:{d:'',k:'',n:0,done:0},met:[],friends:[],growthLog:[],dexSeen:[],story:{read:{},keep:[]},loginCal:{cycle:-1,claimed:[]},badges:[],affClaimed:[],xmas:{d:'',n:0},photo:{n:0,album:[]},uid:makeUid()}}
 var ST,SET;
 function ld(k,d){try{var v=JSON.parse(localStorage.getItem(k));if(v&&typeof v==='object')return Object.assign(d,v)}catch(e){}return d}
 ST=ld(KEY,def());SET=ld(SKEY,{voice:true,sound:true,bgm:true,limit:20,pause:false});if(SET.bgm===undefined)SET.bgm=true;
@@ -543,6 +565,9 @@ if(typeof ST.day.story!=='number')ST.day.story=0;
 if(!ST.best||typeof ST.best!=='object')ST.best={};
 if(typeof ST.streak!=='number'||ST.streak<1)ST.streak=1;
 ST.req=Object.assign({d:'',k:'',n:0,done:0},ST.req||{});
+ST.loginCal=Object.assign({cycle:-1,claimed:[]},ST.loginCal||{});if(!Array.isArray(ST.loginCal.claimed))ST.loginCal.claimed=[];
+if(!Array.isArray(ST.badges))ST.badges=[];if(!Array.isArray(ST.affClaimed))ST.affClaimed=[];
+ST.xmas=Object.assign({d:'',n:0},ST.xmas||{});ST.photo=Object.assign({n:0,album:[]},ST.photo||{});if(!Array.isArray(ST.photo.album))ST.photo.album=[];
 if(!Array.isArray(ST.placed)){ST.placed=[];var _dp={wl:[15,17,1.05],lf:[13,71,1.1],rt:[87,71,1.1],rug:[50,89,1.7],gar:[50,9,.85],bed:[85,47,.95]};
  ['wl','lf','rt','rug','gar','bed'].forEach(function(k){if(ST.room[k])ST.placed.push({id:makeUid(),cat:k,e:ST.room[k],x:_dp[k][0],y:_dp[k][1],s:_dp[k][2],f:0,r:0,z:k==='rug'?0:0})})}
 ST.placed=ST.placed.filter(function(it){return it&&it.e&&DEC3[it.cat]}).slice(0,16);
@@ -959,10 +984,10 @@ function bodyPen(S,mood,W){var col='#46586f',ln='#2e3c50',o='';
 function bodyKon(S,mood,W){var col='#ffa14d',ln='#cf7420',crm='#fff3e0',o='';
  o+='<path class="tailwag" d="M148 158 Q196 150 190 100 Q186 66 158 76 Q138 84 146 116 Q150 138 148 158z" fill="'+col+'" stroke="'+ln+'" stroke-width="3.5" stroke-linejoin="round"/>';
  o+='<path d="M158 76 Q186 66 190 100 Q180 86 168 88 Q160 84 158 76z" fill="'+crm+'"/>';
- o+='<g class="earwig"><path d="M54 104 L45 30 Q45 24 51 28 L94 82 Q74 96 54 104z" fill="'+col+'" stroke="'+ln+'" stroke-width="3.5" stroke-linejoin="round"/><path d="M60 88 L53 44 L82 76 Q70 84 60 88z" fill="#ffc4a3"/></g>';
- o+='<g class="earwig" style="animation-delay:1s"><path d="M146 104 L155 30 Q155 24 149 28 L106 82 Q126 96 146 104z" fill="'+col+'" stroke="'+ln+'" stroke-width="3.5" stroke-linejoin="round"/><path d="M140 88 L147 44 L118 76 Q130 84 140 88z" fill="#ffc4a3"/></g>';
  o+='<ellipse cx="66" cy="182" rx="15" ry="8" fill="'+col+'" stroke="'+ln+'" stroke-width="3.5"/><ellipse cx="134" cy="182" rx="15" ry="8" fill="'+col+'" stroke="'+ln+'" stroke-width="3.5"/>';
  o+='<ellipse cx="100" cy="130" rx="58" ry="53" fill="'+col+'" stroke="'+ln+'" stroke-width="3.5"/>';
+ o+='<g class="earwig"><path d="M44 116 L34 30 Q34 22 42 26 L96 84" fill="'+col+'" stroke="'+ln+'" stroke-width="3.5" stroke-linejoin="round"/><path d="M53 94 L45 44 L84 77 Q68 88 53 94" fill="#ffc4a3"/></g>';
+ o+='<g class="earwig" style="animation-delay:1s"><path d="M156 116 L166 30 Q166 22 158 26 L104 84" fill="'+col+'" stroke="'+ln+'" stroke-width="3.5" stroke-linejoin="round"/><path d="M147 94 L155 44 L116 77 Q132 88 147 94" fill="#ffc4a3"/></g>';
  o+='<ellipse cx="100" cy="152" rx="36" ry="27" fill="'+crm+'"/>';
  o+=cheeksSvg(100,116,26,mood);
  o+=eyePair(100,114,23,8,mood);
@@ -988,8 +1013,8 @@ function babyTako(S,mood,W,stage){var o='';var n=stage===1?6:8,hh=stage===1?34:2
 function babyKame(S,mood,W,stage){var o='';o+='<circle cx="100" cy="70" r="'+(stage===1?28:24)+'" fill="#9ed69e" stroke="#5da463" stroke-width="3.5"/><ellipse cx="100" cy="140" rx="'+(stage===1?48:56)+'" ry="'+(stage===1?36:42)+'" fill="#a8d08d" stroke="#4e7d3a" stroke-width="4"/><polygon points="100,116 116,126 116,148 100,158 84,148 84,126" fill="#c4e3a8" stroke="#4e7d3a" stroke-width="2.5" stroke-linejoin="round"/>';o+=eyePair(100,66,10,7,mood);o+=mouthSvg(100,80,mood);o+=wearSvg(W,44,28,92,[[90,66],[110,66]],S.wearPos,110,S);return o}
 function babyPen(S,mood,W,stage){var o='';if(stage===1){for(var i=0;i<9;i++){var a=i/9*Math.PI*2;o+='<circle cx="'+(100+Math.cos(a)*34)+'" cy="'+(124+Math.sin(a)*30)+'" r="20" fill="#c9d2dc"/>'}o+='<ellipse cx="100" cy="124" rx="46" ry="44" fill="#d5dde5" stroke="#9aa8b5" stroke-width="3"/>';o+=eyePair(100,112,16,7,mood);o+='<path d="M88 124 L112 124 L100 136z" fill="#ffa94d" stroke="#e08a2e" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="78" cy="170" rx="12" ry="5" fill="#ffa94d"/><ellipse cx="122" cy="170" rx="12" ry="5" fill="#ffa94d"/>';o+=wearSvg(W,84,36,142,[[84,112],[116,112]],S.wearPos,130,S);return o}
  o+='<ellipse cx="52" cy="126" rx="10" ry="26" fill="#5a6b80" transform="rotate(14 52 126)"/><ellipse cx="148" cy="126" rx="10" ry="26" fill="#5a6b80" transform="rotate(-14 148 126)"/><ellipse cx="100" cy="126" rx="48" ry="54" fill="#5a6b80" stroke="#2e3c50" stroke-width="3.5"/><ellipse cx="100" cy="142" rx="28" ry="34" fill="#fff"/><ellipse cx="100" cy="98" rx="27" ry="21" fill="#eef2f6"/>';o+=eyePair(100,94,15,7,mood);o+='<path d="M88 106 L112 106 L100 118z" fill="#ffa94d" stroke="#e08a2e" stroke-width="2.5" stroke-linejoin="round"/>';o+=wearSvg(W,72,38,124,[[85,94],[115,94]],S.wearPos,126,S);return o}
-function babyKon(S,mood,W,stage){var o='';if(stage===1){o+='<ellipse cx="100" cy="148" rx="58" ry="36" fill="#ffa14d" stroke="#cf7420" stroke-width="3.5"/><g class="earwig"><path d="M62 116 L52 72 Q52 67 57 71 L90 98 Q76 108 62 116z" fill="#ffa14d" stroke="#cf7420" stroke-width="3.5" stroke-linejoin="round"/><path d="M66 104 L59 82 L82 96 Q73 102 66 104z" fill="#ffc4a3"/></g><g class="earwig" style="animation-delay:1s"><path d="M138 116 L148 72 Q148 67 143 71 L110 98 Q124 108 138 116z" fill="#ffa14d" stroke="#cf7420" stroke-width="3.5" stroke-linejoin="round"/><path d="M134 104 L141 82 L118 96 Q127 102 134 104z" fill="#ffc4a3"/></g><ellipse cx="100" cy="126" rx="42" ry="32" fill="#ffb877" stroke="#cf7420" stroke-width="3"/><path d="M78 124 q7 6 14 0 M108 124 q7 6 14 0" stroke="#3b2b44" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M94 138 L106 138 L100 146z" fill="#5a3a28"/><path d="M146 150 Q178 138 168 112" fill="none" stroke="#cf7420" stroke-width="10" stroke-linecap="round"/>';o+=wearSvg(W,82,36,156,[[85,124],[115,124]],S.wearPos,138,S);return o}
- o+='<path class="tailwag" d="M148 154 Q190 146 184 104 Q180 76 156 84 Q140 92 146 118 Q150 136 148 154z" fill="#ffa14d" stroke="#cf7420" stroke-width="3.5"/><g class="earwig"><path d="M60 102 L50 32 Q50 26 56 30 L90 86 Q74 96 60 102z" fill="#ffa14d" stroke="#cf7420" stroke-width="3.5" stroke-linejoin="round"/><path d="M64 88 L57 46 L82 78 Q72 86 64 88z" fill="#ffc4a3"/></g><g class="earwig" style="animation-delay:1s"><path d="M140 102 L150 32 Q150 26 144 30 L110 86 Q126 96 140 102z" fill="#ffa14d" stroke="#cf7420" stroke-width="3.5" stroke-linejoin="round"/><path d="M136 88 L143 46 L118 78 Q128 86 136 88z" fill="#ffc4a3"/></g><ellipse cx="100" cy="128" rx="52" ry="47" fill="#ffa14d" stroke="#cf7420" stroke-width="3.5"/><ellipse cx="100" cy="148" rx="31" ry="23" fill="#fff3e0"/>';o+=eyePair(100,112,21,7.5,mood);o+='<path d="M94 136 L106 136 L100 144z" fill="#5a3a28"/>'+mouthSvg(100,148,mood);o+=wearSvg(W,76,34,154,[[79,112],[121,112]],S.wearPos,138,S);return o}
+function babyKon(S,mood,W,stage){var o='';if(stage===1){o+='<ellipse cx="100" cy="148" rx="58" ry="36" fill="#ffa14d" stroke="#cf7420" stroke-width="3.5"/><ellipse cx="100" cy="126" rx="42" ry="32" fill="#ffb877" stroke="#cf7420" stroke-width="3"/><g class="earwig"><path d="M54 120 L44 66 Q44 60 50 64 L92 94" fill="#ffa14d" stroke="#cf7420" stroke-width="3.5" stroke-linejoin="round"/><path d="M61 103 L54 79 L82 94 Q71 101 61 103" fill="#ffc4a3"/></g><g class="earwig" style="animation-delay:1s"><path d="M146 120 L156 66 Q156 60 150 64 L108 94" fill="#ffa14d" stroke="#cf7420" stroke-width="3.5" stroke-linejoin="round"/><path d="M139 103 L146 79 L118 94 Q129 101 139 103" fill="#ffc4a3"/></g><path d="M78 124 q7 6 14 0 M108 124 q7 6 14 0" stroke="#3b2b44" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M94 138 L106 138 L100 146z" fill="#5a3a28"/><path d="M146 150 Q178 138 168 112" fill="none" stroke="#cf7420" stroke-width="10" stroke-linecap="round"/>';o+=wearSvg(W,82,36,156,[[85,124],[115,124]],S.wearPos,138,S);return o}
+ o+='<path class="tailwag" d="M148 154 Q190 146 184 104 Q180 76 156 84 Q140 92 146 118 Q150 136 148 154z" fill="#ffa14d" stroke="#cf7420" stroke-width="3.5"/><ellipse cx="100" cy="128" rx="52" ry="47" fill="#ffa14d" stroke="#cf7420" stroke-width="3.5"/><g class="earwig"><path d="M50 110 L40 28 Q40 21 47 25 L94 82" fill="#ffa14d" stroke="#cf7420" stroke-width="3.5" stroke-linejoin="round"/><path d="M58 90 L50 42 L83 75 Q69 85 58 90" fill="#ffc4a3"/></g><g class="earwig" style="animation-delay:1s"><path d="M150 110 L160 28 Q160 21 153 25 L106 82" fill="#ffa14d" stroke="#cf7420" stroke-width="3.5" stroke-linejoin="round"/><path d="M142 90 L150 42 L117 75 Q131 85 142 90" fill="#ffc4a3"/></g><ellipse cx="100" cy="148" rx="31" ry="23" fill="#fff3e0"/>';o+=eyePair(100,112,21,7.5,mood);o+='<path d="M94 136 L106 136 L100 144z" fill="#5a3a28"/>'+mouthSvg(100,148,mood);o+=wearSvg(W,76,34,154,[[79,112],[121,112]],S.wearPos,138,S);return o}
 
 function hamuFace(mood,ey,ed,er,ny){var o='';o+=cheeksSvg(100,ey,ed,mood);o+=eyePair(100,ey,ed,er,mood);
  o+='<ellipse cx="100" cy="'+ny+'" rx="5" ry="4" fill="#ff8fb1" stroke="#d94b7c" stroke-width="1.8"/>';
@@ -1136,10 +1161,10 @@ function pips(n){var s='';for(var i=0;i<5;i++)s+='<span class="pp'+(i<n?' on':''
 function drawUI(){
  $('#wn').textContent=(ST.name||'…')+(ST.shiny&&ST.stage>0?' ✨':'');
  $('#wst').textContent=(ST.animal?(LIFE[ST.animal][ST.stage][0]+' ・ '+LIFE[ST.animal][ST.stage][1]):(ST.stage>=3?(FNAME[ST.form]||'おおきく'):['たまご','あかちゃん','こども'][ST.stage]))+nextGoalShort();
- var l=lvl(),h='';for(var i=1;i<=5;i++)h+=i<=l?'❤️':'🤍';$('#hearts').textContent=h;
+ var l=lvl(),h='';for(var i=1;i<=5;i++)h+=i<=l?'❤️':'🤍';$('#hearts').textContent=h+' '+affTitle();
  $('#stars').textContent='⭐ '+ST.stars;
  var MB=[['f','🍙'],['c','🛁'],['g','🎈'],['x','🧭'],['r','💗'],['d2','🎀'],['a','🤗'],['q','💌']];
- $('#misbar').innerHTML='<span class="mlabel">🎯</span>'+MB.map(function(x){return '<span class="mch'+(ST.mis[x[0]]?' done':'')+'">'+x[1]+'<small>'+(ST.mis[x[0]]?'✓ クリア':'')+'</small></span>'}).join('')+(ST.mis.all?'<span class="mch done">🎉<small>かんりょう</small></span>':'');
+ $('#misbar').innerHTML='<span class="mlabel">🎯</span>'+MB.map(function(x){return '<span class="mch'+(ST.mis[x[0]]?' done':'')+'">'+x[1]+'<small>'+(ST.mis[x[0]]?'✓ クリア':'')+'</small></span>'}).join('')+(ST.mis.all?'<span class="mch done">🎉<small>かんりょう</small></span>':'')+(sysAlert()?'<span class="mch done">'+sysAlert()+'<small>ごほうび</small></span>':'');
  var N=[['f','🍙','ごはん'],['c','🫧','きれい'],['e','⚡','げんき'],['m','🎈','たのしい']];
  $('#needs').innerHTML=N.map(function(x){return '<div class="nd'+(ST.n[x[0]]<=1&&ST.stage>0?' low':'')+'"><i>'+x[1]+'</i>'+x[2]+'<br>'+pips(ST.n[x[0]])+'</div>'}).join('');
  var R=ST.room,w=WALL[R.wall],f=FLOOR[R.floor];
@@ -1152,7 +1177,7 @@ function drawUI(){
  else if(_hr<9){_tod='linear-gradient(rgba(255,183,120,.30),rgba(255,220,180,.05))';_sun='🌅'}
  else if(_hr>=16){_tod='linear-gradient(rgba(255,140,90,.32),rgba(255,190,140,.06))';_sun='🌇'}
  $('#tod').style.background=_tod;$('#sun').textContent=_sun;
- $('#season').textContent=['⛄','💝','🌸','🌷','🎏','☔','🎋','🌻','🌕','🎃','🍂','🎄'][_now.getMonth()];
+ $('#season').textContent=['⛄','💝','🌸','🌷','🎏','☔','🎋','🌻','🌕','🎃','🍂','🎄'][_now.getMonth()];drawSnow();
  $('#room').classList.toggle('sleep',!!ST.sleep);
  $('#bar [data-m=sleep] i').textContent=ST.sleep?'🌞':'💡';
  drawPet();save()}
@@ -1249,7 +1274,7 @@ function claimQuest(id){var q=null;QUESTS.forEach(function(x){if(x.id===id)q=x})
  if(!q||ST.questDone.indexOf(id)>=0||q.v()<q.goal)return false;
  ST.questDone.push(id);ST.stars+=q.rw;save();confetti(22);arp([523,659,784,1047]);
  bubble('クエスト クリア！ ⭐+'+q.rw);drawUI();return true}
-function gain(k,b){var n=b+(first(k)?1:0);ST.gp+=n;var old=lvl();ST.aff+=b;var nl=lvl();if(nl>old){setTimeout(function(){bubble('なかよしど アップ！ ❤️');confetti(14);arp([523,659,784]);var t=TRICKS.filter(function(x){return x[3]===nl})[0];if(t)setTimeout(function(){bubble('あたらしい げい： '+t[1])},1800)},700)}checkGrow()}
+function gain(k,b){var n=b+(first(k)?1:0);ST.gp+=n;var old=lvl();ST.aff+=b;var nl=lvl();if(nl>old){setTimeout(function(){bubble('なかよしど アップ！ ❤️ 「'+affTitle(nl)+'」');confetti(14);arp([523,659,784]);var t=TRICKS.filter(function(x){return x[3]===nl})[0];if(t)setTimeout(function(){bubble('あたらしい げい： '+t[1])},1800)},700)}checkGrow()}
 function tick(){var now=Date.now();if(SET.pause||ST.stage===0||ST.sleep){ST.ts=now;return}var k=Math.floor((now-ST.ts)/DEC);if(k>0){['f','c','e','m'].forEach(function(x){ST.n[x]=Math.max(1,ST.n[x]-k)});ST.ts+=k*DEC}}
 function gpNeed(){return ST.animal&&TRAITS[ST.animal]?TRAITS[ST.animal].gp:P_GP}
 function checkGrow(){var GN=gpNeed(),up=0;if(ST.stage===1&&ST.gp>=GN[0]){ST.stage=2;recordStage(2,true);up=2}else if(ST.stage===2&&ST.gp>=GN[1]){ST.stage=3;var a=ST.acts,b='m',mx=a.f;if(a.p>mx){b='g';mx=a.p}if(a.c>mx){b='p'}ST.form=b;ST.book.push({form:b,animal:ST.animal||'',name:ST.name,d:today()});recordStage(3,true);up=3}else if(ST.stage===3&&ST.gp>=GN[2]&&lvl()>=5){ST.stage=4;ST.form='k';ST.book.push({form:'k',animal:ST.animal||'',name:ST.name,d:today()});recordStage(4,true);up=4}
@@ -1793,68 +1818,68 @@ var STORIES={
 poyo:{title:'ぽよの ものがたり',ch:[
 {t:'さくらの おか',i:'🌸',bg:'linear-gradient(#ffe3f0,#fff8ec)',keep:['🌸','さくらの はなびら'],intro:'はるの あさ。{name}は さくらの おかへ おさんぽに でかけたよ。',sc:[['🌸','かぜが ふいて、はなびらが ひらひら。どこへ いこう？','はなびらを おいかける','はなびらと いっしょに くるくる まわったよ！','さくらの きの したで おやすみ','はなびらの おふとん、ふわふわ きもちいい…'],['🐰','うさぎの ミミが「ぼうしが とんでいっちゃった」と こまってる。','いっしょに さがす','くさの なかで みつけた！ ミミは にっこり。','はなびらで あたらしい ぼうし','はなびらぼうし、とっても かわいい！']],end:'ゆうがた、{name}は はなびらを ひとつ もらって かえったよ。'},
 {t:'ほしの かけら',i:'⭐',bg:'linear-gradient(#37306e,#7a68c9)',keep:['⭐','ほしの かけら'],intro:'よる、まどから ほしが ひとつ おちてきたよ。',sc:[['⭐','ほしの かけらが ぴかぴか ひかってる。','てに のせてみる','あったかい！ ほしが わらった きがしたよ。','そっと ながめる','きらきら ゆれて、うたってるみたい。'],['🌙','つきさまが「そらに かえして あげて」と いってる。','たかい おかから そっと なげる','ほしは そらへ すーっと かえっていったよ。','ふうせんに つけて とばす','ふうせんと いっしょに ゆらゆら のぼっていったよ。']],end:'そらの ほしが「ありがとう」と またたいたよ。'},
-{t:'ともだちの なみだ',i:'💖',bg:'linear-gradient(#ffe9f1,#fff6ec)',keep:['💖','ハートの てがみ'],intro:'ともだちの ぴこが しょんぼり してる。',sc:[['😢','ぴこは たいせつな リボンを なくしたんだって。','いっしょに さがそう','ベッドの したに あったよ！ よかったね。','ぎゅーっと ハグする','ぴこの なみだが とまったよ。あったかいね。'],['🎀','リボンが みつかって、ぴこは にっこにこ。','リボンを つけて あげる','ぴこに とっても にあってる！','おいわいに ダンス','ふたりで くるくる ダンス！']],end:'ぴこから ハートの てがみを もらったよ。'},
-{t:'きらきら まつり',i:'🏮',bg:'linear-gradient(#4a3a7a,#c96a9a)',keep:['🏮','きらきら ちょうちん'],intro:'むらじゅうが きらきら まつりの じゅんびで いそがしいよ。',sc:[['🏮','ちょうちんに あかりを つけよう。','ほしの かけらで ひからせる','やさしい ひかりが ゆらゆら。','みんなで うたって ひからせる','うたごえで ちょうちんが ぱっと ひかった！'],['🎆','はなびが あがったよ！','みんなで みあげる','わあ、きれい！ みんな えがお。','はなびに あわせて ジャンプ','ぴょん！ はなびと いっしょに とんだ きぶん。']],end:'{name}の まわりは ともだちで いっぱい。きらきらな よるだったね。'}]},
+{t:'ともだちの なみだ',i:'💖',bg:'linear-gradient(#ffe9f1,#fff6ec)',keep:['💖','ハートの てがみ'],intro:'ともだちの ぴこが しょんぼり してる。',sc:[['😢','ぴこは たいせつな リボンを なくしたんだって。','いっしょに さがそう','ベッドの したに あったよ！ よかったね。','ぎゅーっと ハグする','ぴこの なみだが とまったよ。あったかいね。'],['🎀','リボンが みつかって、ぴこは にっこにこ。','リボンを つけて あげる','ぴこに とっても にあってる！','おいわいに ダンス','ふたりで くるくる ダンス！'],['🎀','ぴこが ぽろぽろ ないてる。「この リボン、おばあちゃんの たいせつな ものなの。みつけてくれて ありがとう」','ぎゅーっと する','ぴこの なみだが えがおに かわったよ。あったかい ぎゅーだね。','リボンを きれいに むすんで あげる','リボンが きらり。ぴこは むねを はって わらったよ。']],end:'ぴこから ハートの てがみを もらったよ。'},
+{t:'きらきら まつり',i:'🏮',bg:'linear-gradient(#4a3a7a,#c96a9a)',keep:['🏮','きらきら ちょうちん'],intro:'むらじゅうが きらきら まつりの じゅんびで いそがしいよ。',sc:[['🏮','ちょうちんに あかりを つけよう。','ほしの かけらで ひからせる','やさしい ひかりが ゆらゆら。','みんなで うたって ひからせる','うたごえで ちょうちんが ぱっと ひかった！'],['🎆','はなびが あがったよ！','みんなで みあげる','わあ、きれい！ みんな えがお。','はなびに あわせて ジャンプ','ぴょん！ はなびと いっしょに とんだ きぶん。'],['🏮','かぜが ふいて、ちょうちんの あかりが ゆらゆら きえそう！ みんなが どきどき してる。','みんなで てで かこんで まもる','あかりが ほっと ゆれて、また ぱっと ひかった！','やさしく うたって あげる','うたごえに あわせて、あかりが おどるみたいに ひかったよ。']],end:'{name}の まわりは ともだちで いっぱい。きらきらな よるだったね。'}]},
 kero:{title:'ケロの ものがたり',ch:[
 {t:'はすのは ふね',i:'🪷',bg:'linear-gradient(#d9f6e4,#eaf9ff)',keep:['🪷','はすの はな'],intro:'あめあがりの いけ。はすのはが ゆらゆら ゆれてる。',sc:[['🪷','おおきな はすのは、ふねに なるかな？','のってみる','ゆらゆら〜 いけの うえを すすんだよ！','あしで ぱしゃぱしゃ','みずしぶきが きらきら ひかった。'],['🐌','かたつむりの のんちゃんが のりたいって。','いっしょに のろう','ふたりで ゆっくり クルーズ。','うたを うたって あげる','ケロケロ がっしょう、たのしいね。']],end:'いけの まんなかで みた ゆうひ、きれいだったね。'},
 {t:'あめの がっしょうだん',i:'🎵',bg:'linear-gradient(#cfe8ff,#e9fae2)',keep:['🎵','あめの おんぷ'],intro:'ぽつぽつ あめ。かえるたちが あつまってきた。',sc:[['🌧️','あめの おとが リズムを きざんでる。','ケロケロ うたう','みんなの こえが かさなって すてきな うたに。','はっぱの たいこ','ぽんぽん ぽつぽつ、リズム ぴったり！'],['🌈','あめが あがって にじが でたよ。','にじの したで ジャンプ','ぴょーん！ にじに とどきそう。','みんなで てを つなぐ','がっしょうだん、なかよし ポーズ。']],end:'あめの ひは うたの ひ。{name}の こえが ひびいたよ。'},
-{t:'まいごの オタマジャクシ',i:'💧',bg:'linear-gradient(#d9f0ff,#f2fff6)',keep:['💧','みずの しずく'],intro:'ちいさな オタマジャクシが まいごに なってる。',sc:[['🐸','「おかあさんが みつからないの…」','てを つないで さがす','いっしょなら こわくないね。','たかい はすのはから みわたす','あっちに かえるの こえが するよ！'],['🌿','くさの トンネルを くぐろう。','さきに いって あんない','「こっちだよ」やさしく リード。','うたって げんきづける','オタマジャクシも にっこり およいだ。']],end:'おかあさんに あえて よかったね。{name}は たよりになる せんぱいだね。'},
-{t:'みずべの まつり',i:'🏮',bg:'linear-gradient(#2e4a7a,#5a9a8a)',keep:['🏮','みずべの ちょうちん'],intro:'なつの よる、みずべで まつりが はじまるよ。',sc:[['✨','ほたるが きらきら とんでる。','ほたると ダンス','ひかりと いっしょに くるくる。','ほたるに みちを きく','ほたるが まつりばまで あんない してくれた。'],['🎆','みずべに はなびが うつってる。','おおきく ジャンプ','みずの なかの はなびに タッチ！','みんなで ケロケロ','まつりの うたが よるに ひびいた。']],end:'{name}の ジャンプは みずべいち。すてきな なつだったね。'}]},
+{t:'まいごの オタマジャクシ',i:'💧',bg:'linear-gradient(#d9f0ff,#f2fff6)',keep:['💧','みずの しずく'],intro:'ちいさな オタマジャクシが まいごに なってる。',sc:[['🐸','「おかあさんが みつからないの…」','てを つないで さがす','いっしょなら こわくないね。','たかい はすのはから みわたす','あっちに かえるの こえが するよ！'],['🌿','くさの トンネルを くぐろう。','さきに いって あんない','「こっちだよ」やさしく リード。','うたって げんきづける','オタマジャクシも にっこり およいだ。'],['🐸','おかあさんの こえが とおくで きこえる。でも {name}の こえは ちいさい… とどくかな？','こころを こめて おおきく よぶ','ケロケローッ！ こえが いけじゅうに ひびいて、おかあさんが きたよ！','はすのはを たたいて おとを だす','ぽんぽんぽん！ おとを たよりに おかあさんが きたよ。']],end:'おかあさんに あえて よかったね。{name}は たよりになる せんぱいだね。'},
+{t:'みずべの まつり',i:'🏮',bg:'linear-gradient(#2e4a7a,#5a9a8a)',keep:['🏮','みずべの ちょうちん'],intro:'なつの よる、みずべで まつりが はじまるよ。',sc:[['✨','ほたるが きらきら とんでる。','ほたると ダンス','ひかりと いっしょに くるくる。','ほたるに みちを きく','ほたるが まつりばまで あんない してくれた。'],['🎆','みずべに はなびが うつってる。','おおきく ジャンプ','みずの なかの はなびに タッチ！','みんなで ケロケロ','まつりの うたが よるに ひびいた。'],['💓','ジャンプ たいかいの まえ。{name}の むねが どきどき、みみまで きこえるみたい。','ともだちの おうえんを きく','「がんばれー！」げんきが わいてきたよ。','ふかく いきを して、そらを みる','すーっ、はーっ。ほしが「だいじょうぶ」と またたいたよ。']],end:'{name}の ジャンプは みずべいち。すてきな なつだったね。'}]},
 shake:{title:'シャケの ものがたり',ch:[
 {t:'かわの ぼうけん',i:'🫧',bg:'linear-gradient(#aee3ff,#e2f9ff)',keep:['🫧','かわの あわ'],intro:'{name}は かわの ぼうけんに でかけたよ。',sc:[['🌊','はやい ながれが きた！','ちからいっぱい およぐ','すいすい！ ながれに まけないよ。','いわの うらで やすむ','ひとやすみ。かしこい さくせんだね。'],['🐟','ちいさな さかなが ついてきた。','いっしょに およごう','ふたりで すいすい、たのしいね。','うろこを ひからせる','きらきら！ ちいさな さかなが わらった。']],end:'かわの おとは {name}の うただね。'},
 {t:'たきの ジャンプ',i:'🌈',bg:'linear-gradient(#bfe8ff,#e9faff)',keep:['🌈','たきの にじ'],intro:'おおきな たきが めの まえに。のぼれるかな？',sc:[['💦','たきの みずしぶきが すごい！','おもいきって ジャンプ','ぴょーん！ たきを こえたよ！','すこしずつ のぼる','あせらず ひとつずつ。のぼれたね！'],['🌈','たきの うえに にじが かかってる。','にじの したを くぐる','きらきら シャワー、きもちいい！','にじに むかって ジャンプ','にじに タッチした きぶん！']],end:'{name}は たきを こえた ゆうしゃだね。'},
-{t:'まいごの ちぎょ',i:'🍃',bg:'linear-gradient(#d9f0ff,#eef9e2)',keep:['🍃','かわの はっぱ'],intro:'ちぎょの きょうだいが はぐれてしまった。',sc:[['🐠','ちぎょは こわくて ふるえてる。','そばで まもって あげる','「だいじょうぶ」やさしい こえ。','あわを ふいて あそぶ','あわが ぷかぷか、ちぎょが わらった。'],['🌿','ながれの ゆるい みちを みつけた。','せんとうで あんない','{name}の うしろを ちょこちょこ ついてくる。','うたって およぐ','かわの うたで げんき いっぱい。']],end:'かぞくに あえて よかったね。{name}は やさしい せんぱい。'},
-{t:'ほしぞらの かわ',i:'⭐',bg:'linear-gradient(#2e3a7a,#5a7ac9)',keep:['⭐','かわの ほし'],intro:'よるの かわ。ほしが みずに うつってる。',sc:[['✨','ほしが およいでるみたい。','ほしと きょうそう','すいすい！ ほしと ならんで およいだ。','そっと ながめる','しずかな よる、こころも ぴかぴか。'],['🌙','つきの みちが ひかってる。','つきの みちを およぐ','ひかりの みちを すすむ ぼうけん。','みんなを よんで みせる','みんなで みる ほしぞら、さいこう！']],end:'{name}の うろこは ほしみたいに かがやいてるよ。'}]},
+{t:'まいごの ちぎょ',i:'🍃',bg:'linear-gradient(#d9f0ff,#eef9e2)',keep:['🍃','かわの はっぱ'],intro:'ちぎょの きょうだいが はぐれてしまった。',sc:[['🐠','ちぎょは こわくて ふるえてる。','そばで まもって あげる','「だいじょうぶ」やさしい こえ。','あわを ふいて あそぶ','あわが ぷかぷか、ちぎょが わらった。'],['🌿','ながれの ゆるい みちを みつけた。','せんとうで あんない','{name}の うしろを ちょこちょこ ついてくる。','うたって およぐ','かわの うたで げんき いっぱい。'],['🐠','ちぎょが {name}の ひれに ぎゅっと くっついてる。「ありがとう。もう はぐれないよ」','「また あそぼうね」と やくそく','ちぎょと ゆびきり… じゃなくて ひれきり！ やくそくだね。','うろこを きらりと ひからせる','きらきら ひかりが、ふたりの あいずに なったよ。']],end:'かぞくに あえて よかったね。{name}は やさしい せんぱい。'},
+{t:'ほしぞらの かわ',i:'⭐',bg:'linear-gradient(#2e3a7a,#5a7ac9)',keep:['⭐','かわの ほし'],intro:'よるの かわ。ほしが みずに うつってる。',sc:[['✨','ほしが およいでるみたい。','ほしと きょうそう','すいすい！ ほしと ならんで およいだ。','そっと ながめる','しずかな よる、こころも ぴかぴか。'],['🌙','つきの みちが ひかってる。','つきの みちを およぐ','ひかりの みちを すすむ ぼうけん。','みんなを よんで みせる','みんなで みる ほしぞら、さいこう！'],['☁️','くもが きて、ほしが かくれてしまった。かわが まっくらで、ちょっと さみしい…','くもが ながれるのを まつ','しばらくすると くもが ゆれて、ほしが ぱっと でてきた！','かわの うたを うたう','うたっている あいだに、くもの むこうで ほしが わらったよ。']],end:'{name}の うろこは ほしみたいに かがやいてるよ。'}]},
 tako:{title:'タコの ものがたり',ch:[
 {t:'8ほんの おてつだい',i:'🧺',bg:'linear-gradient(#ffe3f0,#e2f9ff)',keep:['🧺','おてつだい かご'],intro:'{name}の あしは 8ほん。なにが できるかな？',sc:[['🍎','りんごが たくさん おちてる。','8ほんで いっぱい もつ','すごい！ いちどに たくさん はこべた。','ひとつずつ ていねいに','たいせつに はこんで、みんな よろこんだ。'],['🐚','かいがらを あつめよう。','あしで くるくる まわす','かいがらが ダンスしてるみたい！','きれいに ならべる','すてきな かいがら アートの かんせい。']],end:'8ほんの あしは {name}の たからものだね。'},
 {t:'ステージの どきどき',i:'🎭',bg:'linear-gradient(#e6e0ff,#ffe3f3)',keep:['🎭','ステージの おめん'],intro:'きょうは うみの ステージで げいを ひろうする ひ。',sc:[['🎪','おきゃくさんが たくさん。どきどき…','ふかく いきを する','すーっ、はーっ。おちついてきた。','ともだちに エールを もらう','「がんばれ！」げんきが でたよ。'],['🎵','おんがくが はじまった！','くるくる ダンス','あしが リズムに のって くるくる！','ジャグリング','かいがらが そらで ダンス！']],end:'おおきな はくしゅ！ {name}は ステージの ほしだね。'},
-{t:'たからばこの かぎ',i:'🗝️',bg:'linear-gradient(#aee3ff,#d9f6e4)',keep:['🗝️','たからばこの かぎ'],intro:'うみの そこに ふるい たからばこを みつけた。',sc:[['📦','かぎが ないと あかないみたい。','すなの なかを さがす','きらり！ かぎを みつけたよ。','かにさんに きいてみる','かにさんが かぎの ばしょを おしえてくれた。'],['✨','たからばこを あけよう。','そっと あける','なかから ひかりが あふれてきた！','みんなを よんで あける','みんなで わくわく、せーので オープン！']],end:'たからものは みんなの えがおだったね。'},
-{t:'うみの おんがくかい',i:'🎶',bg:'linear-gradient(#37306e,#4a8ac9)',keep:['🎶','うみの おんぷ'],intro:'うみの なかまたちで おんがくかいを ひらこう。',sc:[['🐢','カメさんが ゆっくり たいこ。','リズムに あわせる','ゆっくり リズム、きもちいいね。','げいで もりあげる','くるくる ダンスで みんな ノリノリ！'],['🐙','フィナーレだよ！','8ほんで てを ふる','みんなに バイバイ、またね！','ハートを つくる','あしで ハート、みんな きゅん。']],end:'{name}の おんがくかいは うみいち たのしいね。'}]},
+{t:'たからばこの かぎ',i:'🗝️',bg:'linear-gradient(#aee3ff,#d9f6e4)',keep:['🗝️','たからばこの かぎ'],intro:'うみの そこに ふるい たからばこを みつけた。',sc:[['📦','かぎが ないと あかないみたい。','すなの なかを さがす','きらり！ かぎを みつけたよ。','かにさんに きいてみる','かにさんが かぎの ばしょを おしえてくれた。'],['✨','たからばこを あけよう。','そっと あける','なかから ひかりが あふれてきた！','みんなを よんで あける','みんなで わくわく、せーので オープン！'],['💌','たからばこの なかには、むかしの ともだちの てがみが いっぱい！ 「うみの みんなへ、だいすきだよ」','てがみを こえに だして よむ','みんなの こころが ぽかぽか。むかしの ともだちも わらってるみたい。','じぶんも てがみを かいて いれる','{name}の てがみも たからものに なったよ。']],end:'たからものは みんなの えがおだったね。'},
+{t:'うみの おんがくかい',i:'🎶',bg:'linear-gradient(#37306e,#4a8ac9)',keep:['🎶','うみの おんぷ'],intro:'うみの なかまたちで おんがくかいを ひらこう。',sc:[['🐢','カメさんが ゆっくり たいこ。','リズムに あわせる','ゆっくり リズム、きもちいいね。','げいで もりあげる','くるくる ダンスで みんな ノリノリ！'],['🐙','フィナーレだよ！','8ほんで てを ふる','みんなに バイバイ、またね！','ハートを つくる','あしで ハート、みんな きゅん。'],['🐢','カメさんが たいこの まえで どきどき。「ぼく、まちがえたら どうしよう…」','そばで リズムを とって あげる','カメさんの たいこが ぽんぽん なりだした！ いい おと！','「まちがえても たのしいよ」と いう','カメさんが にっこり。たいこが はずんで きたよ。']],end:'{name}の おんがくかいは うみいち たのしいね。'}]},
 kame:{title:'カメの ものがたり',ch:[
 {t:'ゆっくり はいたつ',i:'💌',bg:'linear-gradient(#e9fae2,#fff8ec)',keep:['💌','ゆっくり てがみ'],intro:'{name}は てがみの はいたつを たのまれたよ。',sc:[['🐢','みちは とおいけど、ゆっくり すすもう。','うたを うたいながら','のんびり リズムで すすんだよ。','はなを みながら','きれいな はなに あいさつしながら。'],['🐰','うさぎさんが「はやく はやく」と いってる。','じぶんの ペースで','ゆっくりでも ちゃんと つくよ。','うさぎさんと おしゃべり','おしゃべりしながら たのしく すすんだ。']],end:'てがみを とどけて、ありがとうと いわれたよ。'},
 {t:'すなはまの あしあと',i:'🐚',bg:'linear-gradient(#fff0c9,#e2f9ff)',keep:['🐚','すなはまの かいがら'],intro:'すなはまに ふしぎな あしあとが つづいてる。',sc:[['👣','あしあとは どこへ つづくのかな？','あしあとを たどる','ゆっくり たどって いくと…','かいがらを あつめながら','きれいな かいがらを みつけながら すすんだ。'],['🦀','かにさんが ダンスの れんしゅう中。','いっしょに ゆっくり ダンス','のんびり ダンス、たのしいね。','はくしゅで おうえん','かにさんが うれしそうに わらった。']],end:'あしあとの さきには ともだちが まっていたね。'},
-{t:'あらしの よるの とうだい',i:'🔦',bg:'linear-gradient(#3a4a7a,#6a8ac9)',keep:['🔦','とうだいの ひかり'],intro:'あらしの よる。ふねが こまってるみたい。',sc:[['🌧️','かぜが つよいけど、とうだいへ いこう。','こうらに かぜを うけて すすむ','こうらが まもってくれる。つよいね。','ともだちと てを つなぐ','みんな いっしょなら こわくない。'],['💡','とうだいの あかりを つけよう。','そっと スイッチを おす','ぱっと ひかりが うみを てらした！','みんなで こえを あわせる','「せーの！」あかりが ついたよ。']],end:'ふねが「ありがとう」と きてきを ならしたよ。'},
-{t:'ひゃくねんの てがみ',i:'📜',bg:'linear-gradient(#f3e2c9,#e9fae2)',keep:['📜','ひゃくねんの てがみ'],intro:'ふるい てがみを みつけた。100ねんまえの てがみだって。',sc:[['✉️','てがみには「たいせつな ともだちへ」と ある。','そっと よむ','むかしの ともだちの きもちが つたわってきた。','みんなで よむ','みんなの こころが あったかくなった。'],['🌳','てがみの きの したへ いこう。','きに あいさつする','おおきな きが ゆらゆら ゆれた。','はなを そえる','きれいな はなで ありがとうを つたえた。']],end:'{name}の ゆっくりな じかんは、たいせつな たからものだね。'}]},
+{t:'あらしの よるの とうだい',i:'🔦',bg:'linear-gradient(#3a4a7a,#6a8ac9)',keep:['🔦','とうだいの ひかり'],intro:'あらしの よる。ふねが こまってるみたい。',sc:[['🌧️','かぜが つよいけど、とうだいへ いこう。','こうらに かぜを うけて すすむ','こうらが まもってくれる。つよいね。','ともだちと てを つなぐ','みんな いっしょなら こわくない。'],['💡','とうだいの あかりを つけよう。','そっと スイッチを おす','ぱっと ひかりが うみを てらした！','みんなで こえを あわせる','「せーの！」あかりが ついたよ。'],['🐢','あかりが ついて、{name}の あしは へとへと。でも こころは ぽかぽかだよ。','ともだちに もたれて ひとやすみ','「おつかれさま」みんなの ぬくもりで げんきが もどったよ。','とうだいの ひかりを みあげる','ひかりの なかで、{name}は ほこらしく わらったよ。']],end:'ふねが「ありがとう」と きてきを ならしたよ。'},
+{t:'ひゃくねんの てがみ',i:'📜',bg:'linear-gradient(#f3e2c9,#e9fae2)',keep:['📜','ひゃくねんの てがみ'],intro:'ふるい てがみを みつけた。100ねんまえの てがみだって。',sc:[['✉️','てがみには「たいせつな ともだちへ」と ある。','そっと よむ','むかしの ともだちの きもちが つたわってきた。','みんなで よむ','みんなの こころが あったかくなった。'],['🌳','てがみの きの したへ いこう。','きに あいさつする','おおきな きが ゆらゆら ゆれた。','はなを そえる','きれいな はなで ありがとうを つたえた。'],['✉️','{name}も てがみを かきたく なった。100ねんさきの ともだちへ、なにを かこう？','「ゆっくりでも だいじょうぶ」と かく','きもちが じかんを こえて とどく きがしたよ。','はなびらを てがみに はさむ','はなの かおりと いっしょに、きもちが とどきますように。']],end:'{name}の ゆっくりな じかんは、たいせつな たからものだね。'}]},
 pen:{title:'ペンの ものがたり',ch:[
 {t:'ゆきだま ころころ',i:'⛄',bg:'linear-gradient(#d9f0ff,#ffffff)',keep:['⛄','ちいさな ゆきだるま'],intro:'ゆきの あさ。{name}は ゆきだまを ころがしはじめた。',sc:[['❄️','ゆきだまが どんどん おおきくなる。','もっと ころがす','おおきな ゆきだまの かんせい！','かたちを ととのえる','まるくて かわいい ゆきだま。'],['🐧','ともだちが あつまってきた。','いっしょに ゆきだるま','みんなで おおきな ゆきだるまを つくった。','ゆきがっせん','ゆきを ぽんぽん、たのしいね！']],end:'ゆきだるまは {name}の あたらしい ともだち。'},
 {t:'こおりの すべりだい',i:'🧊',bg:'linear-gradient(#cfe8ff,#f2fbff)',keep:['🧊','こおりの かけら'],intro:'つるつる こおりの すべりだいを みつけた。',sc:[['🛝','たかい すべりだい、どきどき。','おもいきって すべる','しゅーっ！ はやい はやい！','ゆっくり すべる','つるつる ゆらゆら、たのしいね。'],['🐟','こおりの したに さかなが みえる。','こおりを コンコン','さかなが てを ふってくれた。','うたを うたう','こおりの うえで コンサート。']],end:'{name}は こおりの うえでも へっちゃらだね。'},
-{t:'まいごの ヒナ',i:'🧣',bg:'linear-gradient(#e2f0ff,#fff6ec)',keep:['🧣','あったか マフラー'],intro:'グレーの ヒナが まいごに なってる。',sc:[['🐥','ヒナは さむくて ふるえてる。','つばさで つつんで あげる','あったかいね。ヒナが あんしんした。','マフラーを かけて あげる','ふわふわ マフラーで ぽかぽか。'],['👣','ゆきの あしあとを みつけた。','あしあとを たどる','ヒナの かぞくの ところへ ついたよ。','こえを かけて さがす','「こっちだよ！」かぞくの こえが した。']],end:'ヒナの かぞくに ありがとうと いわれたよ。'},
-{t:'オーロラの よる',i:'🌌',bg:'linear-gradient(#1e2a5a,#3a7a8a)',keep:['🌌','オーロラの ひかり'],intro:'よるの そらに オーロラが ゆらめいてる。',sc:[['✨','みどりと むらさきの ひかり。','よちよち ダンス','オーロラと いっしょに ゆらゆら。','そっと みあげる','きれいな ひかりに うっとり。'],['🐧','みんなで オーロラを みよう。','ともだちを よぶ','みんなで みる オーロラは さいこう！','ねがいごとを する','「みんな なかよしで いられますように」']],end:'{name}の しろい おなかも オーロラいろに ひかったよ。'}]},
+{t:'まいごの ヒナ',i:'🧣',bg:'linear-gradient(#e2f0ff,#fff6ec)',keep:['🧣','あったか マフラー'],intro:'グレーの ヒナが まいごに なってる。',sc:[['🐥','ヒナは さむくて ふるえてる。','つばさで つつんで あげる','あったかいね。ヒナが あんしんした。','マフラーを かけて あげる','ふわふわ マフラーで ぽかぽか。'],['👣','ゆきの あしあとを みつけた。','あしあとを たどる','ヒナの かぞくの ところへ ついたよ。','こえを かけて さがす','「こっちだよ！」かぞくの こえが した。'],['🐥','ヒナが {name}に くっついて はなれない。「あったかくて、こわくなかったよ」','つばさで そっと つつむ','ヒナが ほっと して、にっこり わらったよ。','マフラーを プレゼントする','ふわふわ マフラーで、ヒナは ぽかぽか えがお。']],end:'ヒナの かぞくに ありがとうと いわれたよ。'},
+{t:'オーロラの よる',i:'🌌',bg:'linear-gradient(#1e2a5a,#3a7a8a)',keep:['🌌','オーロラの ひかり'],intro:'よるの そらに オーロラが ゆらめいてる。',sc:[['✨','みどりと むらさきの ひかり。','よちよち ダンス','オーロラと いっしょに ゆらゆら。','そっと みあげる','きれいな ひかりに うっとり。'],['🐧','みんなで オーロラを みよう。','ともだちを よぶ','みんなで みる オーロラは さいこう！','ねがいごとを する','「みんな なかよしで いられますように」'],['☁️','くもが きて、オーロラが かくれてしまった。みんな しょんぼり…','あったかい おちゃを わけて まつ','ぽかぽか おちゃで まっていたら、くもが ゆれて ひかりが もどった！','みんなで うたって まつ','うたごえに さそわれて、オーロラが ひらひら でてきたよ。']],end:'{name}の しろい おなかも オーロラいろに ひかったよ。'}]},
 kon:{title:'コンの ものがたり',ch:[
 {t:'もりの パトロール',i:'🍂',bg:'linear-gradient(#e9fae2,#fff0d6)',keep:['🍂','もりの おちば'],intro:'{name}は もりの パトロールに でかけたよ。',sc:[['🌳','きの うえで ことりが ないてる。','みみを ピンと たてる','ことりの こえ、よく きこえるよ。','しゅっと はしって いく','はやい！ ことりの ところへ すぐ ついた。'],['🐿️','りすさんが どんぐりを おとした。','ひろって わたす','りすさんが「ありがとう」と わらった。','いっしょに あつめる','どんぐり いっぱい あつまったね。']],end:'もりの みんなが {name}を たよりに してるよ。'},
 {t:'おちばの めいろ',i:'🍁',bg:'linear-gradient(#ffe8d6,#fff6ec)',keep:['🍁','かえでの はっぱ'],intro:'おちばが つもって めいろみたいに なってる。',sc:[['🍂','おちばを ふむと かさかさ おとが する。','かさかさ ダンス','おちばの おとで リズム ダンス！','しっぽで はらう','ふさふさ しっぽで みちを つくった。'],['🦉','ふくろうさんが みちを おしえてくれる。','おれいを いう','「ありがとう」ていねいに あいさつ。','はっぱを プレゼント','きれいな はっぱを わたしたよ。']],end:'めいろを ぬけたら ゆうひが きれいだったね。'},
-{t:'つきよの かげ',i:'🌙',bg:'linear-gradient(#2e3a6a,#5a6a9a)',keep:['🌙','つきの しずく'],intro:'つきあかりの もり。かげが ゆらゆら ゆれてる。',sc:[['🌕','おおきな つきが でてる。','つきに むかって こんこん','こんこん♪ つきが わらった きがした。','かげと あそぶ','じぶんの かげと おにごっこ！'],['✨','ほたるが ひかってる。','ほたると はしる','ひかりと いっしょに しゅっと はしった。','そっと みまもる','ほたるの ひかりが やさしく ゆれた。']],end:'よるの もりも {name}には こわくないね。'},
-{t:'もりの まつりび',i:'🔥',bg:'linear-gradient(#4a2e5a,#c96a4a)',keep:['🔥','まつりの ひかり'],intro:'もりの まつりの ひ。たきびを かこんで みんな あつまるよ。',sc:[['🎵','おんがくが はじまった。','しっぽを ふって ダンス','ふさふさ しっぽが リズムに のった！','みんなと てを つなぐ','おおきな わに なって ダンス。'],['🌟','ほしが ふってくるみたい。','ねがいごと','「もりが いつまでも げんきで ありますように」','みんなで みあげる','ほしぞらの した、みんな えがお。']],end:'{name}は もりの まもりやくだね。'}]},
+{t:'つきよの かげ',i:'🌙',bg:'linear-gradient(#2e3a6a,#5a6a9a)',keep:['🌙','つきの しずく'],intro:'つきあかりの もり。かげが ゆらゆら ゆれてる。',sc:[['🌕','おおきな つきが でてる。','つきに むかって こんこん','こんこん♪ つきが わらった きがした。','かげと あそぶ','じぶんの かげと おにごっこ！'],['✨','ほたるが ひかってる。','ほたると はしる','ひかりと いっしょに しゅっと はしった。','そっと みまもる','ほたるの ひかりが やさしく ゆれた。'],['🐰','ちいさな うさぎが かげを みて ふるえてる。「おおきな かげが こわいよ…」','かげで うさぎの かたちを つくる','かげの うさぎが ぴょこぴょこ！ うさぎも わらったよ。','いっしょに つきを みあげる','「つきさまが みまもってるよ」うさぎは あんしんしたよ。']],end:'よるの もりも {name}には こわくないね。'},
+{t:'もりの まつりび',i:'🔥',bg:'linear-gradient(#4a2e5a,#c96a4a)',keep:['🔥','まつりの ひかり'],intro:'もりの まつりの ひ。たきびを かこんで みんな あつまるよ。',sc:[['🎵','おんがくが はじまった。','しっぽを ふって ダンス','ふさふさ しっぽが リズムに のった！','みんなと てを つなぐ','おおきな わに なって ダンス。'],['🌟','ほしが ふってくるみたい。','ねがいごと','「もりが いつまでも げんきで ありますように」','みんなで みあげる','ほしぞらの した、みんな えがお。'],['🔥','かぜが ふいて、たきびの ひが ゆらゆら ちいさく なってきた！','みんなで てを つないで かこむ','ひが ほっと して、また あかるく もえだしたよ。','おちばを あつめて そえる','もりの おちばが、あったかい ひかりに かわったよ。']],end:'{name}は もりの まもりやくだね。'}]},
 hamu:{title:'ハムの ものがたり',ch:[
 {t:'ほおぶくろの おやつ',i:'🌰',bg:'linear-gradient(#fff0d6,#fff8ec)',keep:['🌰','くり'],intro:'{name}の ほおぶくろは ぷっくり。なにが はいってるのかな？',sc:[['🌻','ひまわりの たねを みつけた！','ほおぶくろに しまう','ぷくぷく ほっぺが もっと ぷっくり！','そのばで たべる','ぱりぱり おいしい！ ほっぺも よろこんでる。'],['🐹','ともだちが おなかを すかせてる。','ほおぶくろから おすそわけ','たねを わけて、みんな にっこり。','いっしょに さがしに いく','たねさがしの ぼうけんに しゅっぱつ！']],end:'{name}の ほおぶくろは たからばこだね。'},
 {t:'まわしぐるま レース',i:'🎡',bg:'linear-gradient(#ffe3f0,#e2f9ff)',keep:['🎡','まわしぐるま メダル'],intro:'きょうは まわしぐるま レースの ひ！',sc:[['🏁','スタートの あいずだよ。','ちからいっぱい はしる','くるくる くるくる！ はやい はやい！','リズムよく はしる','たったか たったか、いい ペース。'],['💨','ゴールが ちかい！','さいごに ダッシュ','しゅーん！ ゴール！','ともだちに エール','「がんばれ！」みんなで ゴール。']],end:'{name}の あしは ちいさくても ちからもちだね。'},
-{t:'ひまわりの たねさがし',i:'🌻',bg:'linear-gradient(#fff6c9,#e9fae2)',keep:['🌻','ひまわり'],intro:'おおきな ひまわりが さいてる。たねは どこかな？',sc:[['🌻','ひまわりは とっても たかい。','のぼってみる','よじよじ… てっぺんに ついた！','したで まつ','たねが ぽとんと おちてきた。'],['🐝','はちさんが ブンブン とんでる。','あいさつする','「こんにちは」はちさんも にっこり。','はなの かげで やすむ','ひまわりの かげは すずしいね。']],end:'たねを いっぱい あつめて ほおぶくろ ぱんぱん！'},
-{t:'ふゆじたく パーティー',i:'🎁',bg:'linear-gradient(#e6e0ff,#fff0f6)',keep:['🎁','ふゆの プレゼント'],intro:'ふゆが くるまえに、そうこを いっぱいに しよう。',sc:[['🥜','くるみと くりを あつめよう。','ほおぶくろに いっぱい','ぷっくり ほっぺで なんども はこんだ。','かごに いれて はこぶ','かご いっぱいの たからもの。'],['🎉','そうこが いっぱいに なった！','みんなで パーティー','おやつを わけあって たのしい じかん。','ふかふか ベッドを つくる','わたの ベッドで すやすや おやすみ。']],end:'{name}の ふゆは あったかくて あんしんだね。'}]},kirin:{title:'キリの ものがたり',ch:[
+{t:'ひまわりの たねさがし',i:'🌻',bg:'linear-gradient(#fff6c9,#e9fae2)',keep:['🌻','ひまわり'],intro:'おおきな ひまわりが さいてる。たねは どこかな？',sc:[['🌻','ひまわりは とっても たかい。','のぼってみる','よじよじ… てっぺんに ついた！','したで まつ','たねが ぽとんと おちてきた。'],['🐝','はちさんが ブンブン とんでる。','あいさつする','「こんにちは」はちさんも にっこり。','はなの かげで やすむ','ひまわりの かげは すずしいね。'],['🐜','たねが ころころ ころがって、ありさんの ところへ！ ありさんも おなかが すいてるみたい。','たねを わけて あげる','ありさんが「ありがとう」と てを ふったよ。わけると うれしいね。','いっしょに たねを はこぶ','ありさんと ちからを あわせて、たねが うごいたよ！']],end:'たねを いっぱい あつめて ほおぶくろ ぱんぱん！'},
+{t:'ふゆじたく パーティー',i:'🎁',bg:'linear-gradient(#e6e0ff,#fff0f6)',keep:['🎁','ふゆの プレゼント'],intro:'ふゆが くるまえに、そうこを いっぱいに しよう。',sc:[['🥜','くるみと くりを あつめよう。','ほおぶくろに いっぱい','ぷっくり ほっぺで なんども はこんだ。','かごに いれて はこぶ','かご いっぱいの たからもの。'],['🎉','そうこが いっぱいに なった！','みんなで パーティー','おやつを わけあって たのしい じかん。','ふかふか ベッドを つくる','わたの ベッドで すやすや おやすみ。'],['🐹','ともだちの そうこは からっぽで、しょんぼり してる。「ふゆが こわいよ…」','ほおぶくろから おすそわけ','おやつを わけたら、ともだちが ぱっと わらったよ。','いっしょに そうこづくり','ふたりで はこんで、そうこが いっぱいに なったよ。']],end:'{name}の ふゆは あったかくて あんしんだね。'}]},kirin:{title:'キリの ものがたり',ch:[
 {t:'たかい はっぱの ごちそう',i:'🌿',bg:'linear-gradient(#fff0c9,#e9fae2)',keep:['🌿','さばんの はっぱ'],intro:'さばんの あさ。{name}は たかい きの はっぱを みつけたよ。',sc:[['🌳','きは とっても たかい。くびを のばせば とどくかな？','くびを いっぱい のばす','むしゃむしゃ！ あまい はっぱの あじ。','ジャンプしてみる','ぴょん！ はっぱが ひらひら おちてきた。'],['🐘','ぞうの パオが「ぼくも たべたいな」と いってる。','はっぱを わけて あげる','パオは にっこり。「ありがとう！」','いっしょに きを ゆらす','はっぱが あめみたいに ふってきた！']],end:'たかい ところの ごちそうは、みんなで たべると もっと おいしいね。'},
 {t:'ゆうひの さばん',i:'🌇',bg:'linear-gradient(#ffb86b,#ffe3f0)',keep:['🌅','さばんの ゆうひ'],intro:'ゆうがた、さばんが オレンジいろに そまったよ。',sc:[['🌇','ゆうひが とっても おおきい。','たかい ところから みる','くびが ながいから、ゆうひが よく みえる！','みんなを よんで みせる','みんなで ゆうひを みて、ほっと したよ。'],['🦁','ライオンの レオが ねむそう。','そっと そばに いる','レオは あんしんして すやすや。','こもりうたを うたう','やさしい うたで レオは ゆめの なか。']],end:'さばんの ゆうひは {name}の たからものだね。'},
-{t:'まいごの シマウマ',i:'🦓',bg:'linear-gradient(#e9fae2,#fff8ec)',keep:['🦓','しましま リボン'],intro:'しましまの シマウマの しまちゃんが まいごに なってる。',sc:[['😢','「おかあさんが みつからないの…」','たかい ところから みわたす','あっちに シマウマの むれが みえるよ！','てを つないで さがす','いっしょなら こわくないね。'],['🌿','くさの なかを とおろう。','せんとうで あんない','{name}の うしろを ちょこちょこ ついてくる。','うたって げんきづける','しまちゃんも にっこり あるいた。']],end:'おかあさんに あえて よかったね。{name}の ながい くびが やくに たったね。'},
-{t:'さばんの ほしぞら',i:'⭐',bg:'linear-gradient(#2e3a6a,#5a6a9a)',keep:['⭐','さばんの ほし'],intro:'よるの さばん。ほしが いっぱい ひかってる。',sc:[['✨','ほしが ちかくに みえる。','くびを のばして ほしに タッチ','とどきそう！ ほしが わらった きがした。','そっと ながめる','きらきら ほしに うっとり。'],['🦒','みんなで ほしを みよう。','ともだちを よぶ','みんなで みる ほしぞらは さいこう！','ねがいごとを する','「みんな なかよしで いられますように」']],end:'{name}は さばんの たかい ところから、みんなを みまもってるよ。'}]},
+{t:'まいごの シマウマ',i:'🦓',bg:'linear-gradient(#e9fae2,#fff8ec)',keep:['🦓','しましま リボン'],intro:'しましまの シマウマの しまちゃんが まいごに なってる。',sc:[['😢','「おかあさんが みつからないの…」','たかい ところから みわたす','あっちに シマウマの むれが みえるよ！','てを つないで さがす','いっしょなら こわくないね。'],['🌿','くさの なかを とおろう。','せんとうで あんない','{name}の うしろを ちょこちょこ ついてくる。','うたって げんきづける','しまちゃんも にっこり あるいた。'],['🦓','しまちゃんが ないてる。「こわかったけど、{name}が いたから だいじょうぶだったよ」','くびを さげて ぎゅっと する','しまちゃんの なみだが えがおに かわったよ。','しましま リボンを むすんで あげる','リボンが ゆらゆら。しまちゃんは うれしそうに はねたよ。']],end:'おかあさんに あえて よかったね。{name}の ながい くびが やくに たったね。'},
+{t:'さばんの ほしぞら',i:'⭐',bg:'linear-gradient(#2e3a6a,#5a6a9a)',keep:['⭐','さばんの ほし'],intro:'よるの さばん。ほしが いっぱい ひかってる。',sc:[['✨','ほしが ちかくに みえる。','くびを のばして ほしに タッチ','とどきそう！ ほしが わらった きがした。','そっと ながめる','きらきら ほしに うっとり。'],['🦒','みんなで ほしを みよう。','ともだちを よぶ','みんなで みる ほしぞらは さいこう！','ねがいごとを する','「みんな なかよしで いられますように」'],['🐭','ちいさな ねずみが くさの なかで しょんぼり。「ほしが みえないよ…」','あたまに のせて あげる','ねずみが ほしぞらを みて「わあ！」と わらったよ。','くさの ない たかい ところへ あんない','ねずみと ならんで、ほしを ながめたよ。']],end:'{name}は さばんの たかい ところから、みんなを みまもってるよ。'}]},
 uchu:{title:'ピコの ものがたり',ch:[
 {t:'ほしから きた おともだち',i:'🛸',bg:'linear-gradient(#2e3a6a,#7a68c9)',keep:['🛸','ちいさな UFO'],intro:'よるの そらから、ちいさな UFOが おりてきたよ。{name}の とうじょう！',sc:[['🛸','UFOが ふわふわ ゆれてる。','ふわふわ おりる','ぽよん、と じめんに おりたよ。','くるくる まわって おりる','くるくる ダンスみたいな ちゃくりく！'],['🐰','うさぎの ミミが びっくりしてる。','「こんにちは」と あいさつ','ミミは にっこり。「ほしから きたの？」','アンテナを ぴこぴこ','ピコピコ おとで ミミが わらった。']],end:'ほしから きた {name}は、ちきゅうに おともだちが できたよ。'},
 {t:'ちきゅうの おやつ',i:'🍈',bg:'linear-gradient(#d9f6e4,#fff8ec)',keep:['🍈','メロン'],intro:'{name}は ちきゅうの たべものに きょうみしんしん。',sc:[['🍈','みどりいろの まるい たべもの、メロンだよ。','ひとくち たべてみる','あまい！ ほしの あじが する！','アンテナで においを かぐ','あまい かおりで アンテナ ぴこぴこ。'],['🍰','ケーキも あるよ。','ともだちと わけて たべる','みんなで たべると もっと おいしいね。','ほしの かたちに きる','ほしがた ケーキ、かわいい！']],end:'ちきゅうの おやつは {name}の だいこうぶつに なったよ。'},
-{t:'まいごの ほしくず',i:'⭐',bg:'linear-gradient(#37306e,#5a7ac9)',keep:['⭐','ほしくず'],intro:'そらから ほしくずが おちてきて、まいごに なってる。',sc:[['✨','ほしくずは きらきら ふるえてる。','アンテナで こえを きく','「そらに かえりたいの…」','てに のせて あげる','あったかい ひかりに あんしんした。'],['🛸','UFOで そらへ つれていこう。','ふわふわ のぼる','ほしくずは そらの なかまの ところへ。','みんなで みおくる','「ありがとう」ほしくずが またたいた。']],end:'ほしくずは そらで きらきら ひかってるよ。{name}の おかげだね。'},
-{t:'ぎんが パーティー',i:'🌌',bg:'linear-gradient(#1e2a5a,#7a4a9a)',keep:['🌌','ぎんがの ひかり'],intro:'ぎんがの ともだちを よんで、パーティーを ひらこう。',sc:[['🎉','ほしの ともだちが あつまってきた。','アンテナで よびかける','ピコピコ！ みんな あつまったよ。','UFOの ひかりで あんない','きらきら ひかりが みちしるべ。'],['🎵','おんがくが はじまった！','ふわふわ ダンス','うちゅうを およぐみたいな ダンス！','みんなで てを つなぐ','おおきな わに なって くるくる。']],end:'{name}の パーティーは ぎんが いち たのしいね。また あそぼうね！'}]},upa:{title:'ウパの ものがたり',ch:[
+{t:'まいごの ほしくず',i:'⭐',bg:'linear-gradient(#37306e,#5a7ac9)',keep:['⭐','ほしくず'],intro:'そらから ほしくずが おちてきて、まいごに なってる。',sc:[['✨','ほしくずは きらきら ふるえてる。','アンテナで こえを きく','「そらに かえりたいの…」','てに のせて あげる','あったかい ひかりに あんしんした。'],['🛸','UFOで そらへ つれていこう。','ふわふわ のぼる','ほしくずは そらの なかまの ところへ。','みんなで みおくる','「ありがとう」ほしくずが またたいた。'],['⭐','ほしくずが そらで またたいてる。{name}は ふるさとの ほしが ちょっと こいしく なった。','アンテナで ほしに こえを かける','ピコピコ… ふるさとの ほしが「げんきだよ」と またたいたよ。','ちきゅうの ともだちを おもいだす','ミミの えがおを おもいだして、こころが ぽかぽかしたよ。']],end:'ほしくずは そらで きらきら ひかってるよ。{name}の おかげだね。'},
+{t:'ぎんが パーティー',i:'🌌',bg:'linear-gradient(#1e2a5a,#7a4a9a)',keep:['🌌','ぎんがの ひかり'],intro:'ぎんがの ともだちを よんで、パーティーを ひらこう。',sc:[['🎉','ほしの ともだちが あつまってきた。','アンテナで よびかける','ピコピコ！ みんな あつまったよ。','UFOの ひかりで あんない','きらきら ひかりが みちしるべ。'],['🎵','おんがくが はじまった！','ふわふわ ダンス','うちゅうを およぐみたいな ダンス！','みんなで てを つなぐ','おおきな わに なって くるくる。'],['🐰','ミミが ほしの ともだちの まえで もじもじ。「ほしの こたちと なかよくなれるかな…」','てを つないで しょうかいする','「ミミだよ！」ほしの こたちが にっこり あつまったよ。','アンテナで あいずを おくる','ピコピコ おとで、みんなが わらって なかよしに なったよ。']],end:'{name}の パーティーは ぎんが いち たのしいね。また あそぼうね！'}]},upa:{title:'ウパの ものがたり',ch:[
 {t:'みずうみの あさ',i:'🪷',bg:'linear-gradient(#aee3ff,#e6fbff)',keep:['🪷','はすのは'],intro:'あさの みずうみ。{name}は えらを ふりふり およいでる。',sc:[['🪷','はすのはが ゆらゆら ゆれてる。','はすのはの したを くぐる','かくれんぼ みたいで たのしい！','はすのはに のぼって みる','みずうみが ぜんぶ みえたよ！'],['🐸','かえるの ケロが あいさつに きた。','にっこり えがおで あいさつ','ケロも にっこり。「おはよう！」','あわを ぷくぷく ふく','あわが きらきら、ケロが わらった。']],end:'みずうみの あさは きらきら。{name}の えがおも きらきらだね。'},
 {t:'あわの たからもの',i:'🫧',bg:'linear-gradient(#bfe8ff,#ffe3f3)',keep:['🫧','きらきら あわ'],intro:'みずの なかで きれいな あわを みつけたよ。',sc:[['🫧','あわが ぷかぷか のぼっていく。','あわを おいかける','すいすい！ あわと きょうそうだ。','あわに のって みる','ふわふわ〜 そらまで とどきそう。'],['🐟','めだかたちが あつまってきた。','あわを わけて あげる','みんなで あわあそび、たのしいね。','あわで ハートを つくる','ハートの あわに みんな きゅん。']],end:'あわは きえたけど、たのしい きもちは のこったね。'},
-{t:'まいごの めだか',i:'🐟',bg:'linear-gradient(#d9f0ff,#eef9e2)',keep:['💧','みずうみの しずく'],intro:'ちいさな めだかが まいごに なってる。',sc:[['🐟','「おかあさんが みつからないの…」','えらを ふって あんない','「こっちだよ」やさしく リード。','にっこり えがおで はげます','めだかも にっこり、げんきが でたよ。'],['🌿','みずくさの トンネルを くぐろう。','さきに いって みちを つくる','みずくさを よけて、みちが できた。','うたって およぐ','あわの うたで たのしく すすんだ。']],end:'おかあさんに あえて よかったね。{name}は やさしい あんないにんだね。'},
-{t:'ほしぞらの みずうみ',i:'⭐',bg:'linear-gradient(#2e3a7a,#5a8ac9)',keep:['⭐','みずうみの ほし'],intro:'よるの みずうみ。ほしが みずに うつってる。',sc:[['✨','ほしが およいでるみたい。','ほしと ならんで およぐ','すいすい！ ほしと おともだち。','そっと ながめる','しずかな よる、こころも ぴかぴか。'],['🌙','つきの ひかりが ゆれてる。','つきの ひかりで ダンス','えら ふりふり、みずの ダンス！','みんなを よんで みせる','みんなで みる ほしぞら、さいこう！']],end:'{name}の えがおは みずうみの ほしみたいに かがやいてるよ。'}]}};
+{t:'まいごの めだか',i:'🐟',bg:'linear-gradient(#d9f0ff,#eef9e2)',keep:['💧','みずうみの しずく'],intro:'ちいさな めだかが まいごに なってる。',sc:[['🐟','「おかあさんが みつからないの…」','えらを ふって あんない','「こっちだよ」やさしく リード。','にっこり えがおで はげます','めだかも にっこり、げんきが でたよ。'],['🌿','みずくさの トンネルを くぐろう。','さきに いって みちを つくる','みずくさを よけて、みちが できた。','うたって およぐ','あわの うたで たのしく すすんだ。'],['🐟','めだかが {name}の まわりを くるくる。「ありがとう！ えがおが あったかかったよ」','にっこり えらを ふりふり','めだかも にっこり。みずうみに えがおが ひろがったよ。','あわの ハートを つくって あげる','ハートの あわが ぷかぷか。めだかが きゅんと したよ。']],end:'おかあさんに あえて よかったね。{name}は やさしい あんないにんだね。'},
+{t:'ほしぞらの みずうみ',i:'⭐',bg:'linear-gradient(#2e3a7a,#5a8ac9)',keep:['⭐','みずうみの ほし'],intro:'よるの みずうみ。ほしが みずに うつってる。',sc:[['✨','ほしが およいでるみたい。','ほしと ならんで およぐ','すいすい！ ほしと おともだち。','そっと ながめる','しずかな よる、こころも ぴかぴか。'],['🌙','つきの ひかりが ゆれてる。','つきの ひかりで ダンス','えら ふりふり、みずの ダンス！','みんなを よんで みせる','みんなで みる ほしぞら、さいこう！'],['🌧️','ぽつぽつ あめで、みずに うつった ほしが ゆらゆら きえてしまった…','あめが あがるのを まつ','しばらくすると あめが やんで、ほしが もどってきたよ！','あわで ほしを つくる','きらきら あわが、みずの なかの ほしに なったよ。']],end:'{name}の えがおは みずうみの ほしみたいに かがやいてるよ。'}]}};
 var PROFILES={
-poyo:{from:'さくらの おかの ふわふわ たまご',sei:'やさしくて、ちょっと さみしがりや',yume:'みんなを えがおに する こと',niga:'ひとりぼっちの よる',story:'{name}は はるの あさ、さくらの はなびらの なかで うまれたよ。ふわふわの からだは、だれかを ぎゅっと するために あるみたい。'},
-kero:{from:'あめの いけの はすのはの した',sei:'げんきで うたが だいすき',yume:'いけいちの がっしょうだん リーダー',niga:'かんかん てりの ひ',story:'{name}は あめの ひに うまれたよ。ちいさい ころは こえが ちいさくて、みんなの うたに まざれなかったんだって。'},
-shake:{from:'きれいな かわの そこ',sei:'がんばりやで、あきらめない',yume:'かわを のぼって たきを こえる こと',niga:'まっくらな みずの そこ',story:'{name}は オレンジいろの たまごから うまれたよ。うろこが きらきら ひかるのは、かわの ひかりを あつめているからなんだって。'},
-tako:{from:'うみの そこの すなの ベッド',sei:'はずかしがりやの げいの たつじん',yume:'うみの ステージで おおきな はくしゅ',niga:'みんなの まえで まちがえる こと',story:'{name}は しろい ひもみたいな たまごから うまれたよ。8ほんの あしは、はずかしい ときに かおを かくすのにも つかえるんだ。'},
-kame:{from:'すなはまの あたたかい すなの なか',sei:'ゆっくり、のんびり、でも たよりになる',yume:'100ねんさきも ともだちと てがみを やりとり する こと',niga:'あわてる こと',story:'{name}の おじいちゃんは 100ねん いきているんだって。こうらの もようは、ながい じかんの おもいでが きざまれているんだよ。'},
-pen:{from:'ゆきの くにの こおりの うえ',sei:'よちよち あるきの がんばりや',yume:'オーロラの したで みんなと ダンス',niga:'ひとりで ねる さむい よる',story:'{name}は グレーの ふわふわ ヒナだったよ。おなかが しろく なったのは、ゆきと なかよしに なった しるしなんだって。'},
-kon:{from:'もりの おくの おちばの ベッド',sei:'すばしっこくて、みみが いい',yume:'もりの まもりやくに なる こと',niga:'おおきな みみを からかわれる こと',story:'{name}は まるまって ねんねする ベビーだったよ。おおきな みみは、もりの ちいさな こえを きくために あるんだ。'},
-hamu:{from:'ふかふか すの なか',sei:'ほっぺ ぷっくりの がんばりや',yume:'そうこを おやつで いっぱいに する こと',niga:'おなかが すいた まま ねる こと',story:'{name}の ほおぶくろは、かぞくの ために たべものを はこぶ たからばこ。ちいさな からだに おおきな やさしさが つまっているよ。'},
-kirin:{from:'さばんの たかい きの した',sei:'おだやかで、みんなを みまもる',yume:'さばんの みんなが あんしんして くらす こと',niga:'くさの なかの ちいさな ともだちと はなす こと',story:'{name}は うまれた ときから あしが ながかったよ。たかい ところから みえる けしきは、みんなを まもるために あるんだ。'},
-uchu:{from:'とおい ほしの くに',sei:'ふわふわ、きょうみしんしん',yume:'ちきゅうと ほしの かけはしに なる こと',niga:'ふるさとの ほしが こいしくなる よる',story:'{name}は ほしの たまごから うまれて、UFOに のって ちきゅうへ きたよ。アンテナは とおくの ともだちと おはなしする ための ものなんだ。'},
-upa:{from:'みずうみの そこ',sei:'にっこり えがおの はずかしがりや',yume:'みずうみの みんなと なかよしに なる こと',niga:'みずの そとで ながく いる こと',story:'{name}の えらは ふりふり ゆれて、きもちを あらわすんだって。うれしい ときは、とくに ふりふり するよ。'}};
+poyo:{from:'さくらの おかの ふわふわ たまご',sei:'やさしくて、ちょっと さみしがりや',yume:'みんなを えがおに する こと',niga:'ひとりぼっちの よる',story:'{name}は はるの あさ、さくらの はなびらの なかで うまれたよ。ふわふわの からだは、だれかを ぎゅっと するために あるみたい。でも ひとりの よるは、まだ ちょっと さみしい。だから ともだちの えがおを みると、{name}の こころも ぽかぽか ひかるんだ。'},
+kero:{from:'あめの いけの はすのはの した',sei:'げんきで うたが だいすき',yume:'いけいちの がっしょうだん リーダー',niga:'かんかん てりの ひ',story:'{name}は あめの ひに うまれたよ。ちいさい ころは こえが ちいさくて、みんなの うたに まざれなかったんだって。ある あめの ひ、せんぱいが「きみの こえは あめの おとに にてるね」と いってくれた。その ことばが、いまの {name}の ゆうきに なっているよ。'},
+shake:{from:'きれいな かわの そこ',sei:'がんばりやで、あきらめない',yume:'かわを のぼって たきを こえる こと',niga:'まっくらな みずの そこ',story:'{name}は オレンジいろの たまごから うまれたよ。うろこが きらきら ひかるのは、かわの ひかりを あつめているからなんだって。ながれに おしもどされて、ないた ひも ある。でも かぞくの こえを おもいだすと、{name}は もういちど およぎだせるんだ。'},
+tako:{from:'うみの そこの すなの ベッド',sei:'はずかしがりやの げいの たつじん',yume:'うみの ステージで おおきな はくしゅ',niga:'みんなの まえで まちがえる こと',story:'{name}は しろい ひもみたいな たまごから うまれたよ。8ほんの あしは、はずかしい ときに かおを かくすのにも つかえるんだ。はじめて ステージに たった ひ、あしが ふるえて いた。ともだちの「だいじょうぶ」が、{name}を ほしに してくれたんだよ。'},
+kame:{from:'すなはまの あたたかい すなの なか',sei:'ゆっくり、のんびり、でも たよりになる',yume:'100ねんさきも ともだちと てがみを やりとり する こと',niga:'あわてる こと',story:'{name}の おじいちゃんは 100ねん いきているんだって。こうらの もようは、ながい じかんの おもいでが きざまれているんだよ。おじいちゃんは いつも「ゆっくりは、ていねいの ことだよ」と いっていた。{name}は その ことばを、こうらに しまって あるいているんだ。'},
+pen:{from:'ゆきの くにの こおりの うえ',sei:'よちよち あるきの がんばりや',yume:'オーロラの したで みんなと ダンス',niga:'ひとりで ねる さむい よる',story:'{name}は グレーの ふわふわ ヒナだったよ。おなかが しろく なったのは、ゆきと なかよしに なった しるしなんだって。さむい よるに かぞくが つばさで つつんでくれた ぬくもりを、{name}は わすれない。こんどは じぶんが、だれかを つつむ ばんだよ。'},
+kon:{from:'もりの おくの おちばの ベッド',sei:'すばしっこくて、みみが いい',yume:'もりの まもりやくに なる こと',niga:'おおきな みみを からかわれる こと',story:'{name}は まるまって ねんねする ベビーだったよ。おおきな みみは、もりの ちいさな こえを きくために あるんだ。むかし みみを からかわれて、かくして あるいた ことも ある。でも もりの こえを きける みみは、いまでは {name}の いちばんの じまんなんだ。'},
+hamu:{from:'ふかふか すの なか',sei:'ほっぺ ぷっくりの がんばりや',yume:'そうこを おやつで いっぱいに する こと',niga:'おなかが すいた まま ねる こと',story:'{name}の ほおぶくろは、かぞくの ために たべものを はこぶ たからばこ。ちいさな からだに おおきな やさしさが つまっているよ。おなかが すいて ないた よる、かぞくが ほおぶくろから おやつを わけてくれた。だから {name}も、だれかの ために しまうんだ。'},
+kirin:{from:'さばんの たかい きの した',sei:'おだやかで、みんなを みまもる',yume:'さばんの みんなが あんしんして くらす こと',niga:'くさの なかの ちいさな ともだちと はなす こと',story:'{name}は うまれた ときから あしが ながかったよ。たかい ところから みえる けしきは、みんなを まもるために あるんだ。ちいさな ともだちの こえが きこえにくくて、さみしい おもいを した ことも ある。だから {name}は、くびを さげて そっと きく れんしゅうを しているよ。'},
+uchu:{from:'とおい ほしの くに',sei:'ふわふわ、きょうみしんしん',yume:'ちきゅうと ほしの かけはしに なる こと',niga:'ふるさとの ほしが こいしくなる よる',story:'{name}は ほしの たまごから うまれて、UFOに のって ちきゅうへ きたよ。アンテナは とおくの ともだちと おはなしする ための ものなんだ。ふるさとの ほしが こいしくて、ないた よるも ある。でも ちきゅうの ともだちの えがおが、{name}の あたらしい うちに なったんだ。'},
+upa:{from:'みずうみの そこ',sei:'にっこり えがおの はずかしがりや',yume:'みずうみの みんなと なかよしに なる こと',niga:'みずの そとで ながく いる こと',story:'{name}の えらは ふりふり ゆれて、きもちを あらわすんだって。うれしい ときは、とくに ふりふり するよ。はずかしくて、はすのはの かげに かくれていた ころも ある。せんぱいの えがおに さそわれて、{name}も にっこり できるように なったんだよ。'}};
 var STORY_EXTRA={
 poyo:[['{name}が うまれたのは、さくらの おか。はなびらが ゆりかごみたいに ゆれていたんだって。きょうは さくらの おかへ、はじめて ひとりで おさんぽだよ。','はなびらを てに のせて、{name}は おもったよ。「さくらさん、ぼくを そだててくれて ありがとう」'],
 ['{name}は よるが ちょっと にがて。まっくらだと、さみしくなっちゃうんだ。でも きょうの よるは、まどから ほしが おちてきたよ。','ほしが かえった そらを みて、{name}は もう こわくなかった。よるは ともだちが ひかっている じかんなんだね。'],
@@ -1911,12 +1936,12 @@ function storyText(t){return String(t).split('{name}').join(ST.name||'ぽよ')}
 function storySheet(){
  var so=storyOf(ST.animal),nm=ST.name||'ぽよ';
  var h='<div class="note" style="font-size:16px;font-weight:800;opacity:1">📖 '+esc(nm)+'の ものがたり（'+storyCount(ST.animal)+' / 4わ）</div>';
- h+='<div class="note">せいちょうすると あたらしい おはなしが よめるよ。<br>えらぶ こたえに せいかい・ふせいかいは ないよ。</div>';
+ h+='<div class="note">せいちょうすると あたらしい おはなしが よめるよ。<br>えらぶ こたえに せいかい・ふせいかいは ないよ。こたえるたび 💖 なかよしが ふえるよ。</div>';
  var pf=PROFILES[storyKey(ST.animal)];
  if(pf)h+='<div class="trecard"><b>💌 '+esc(nm)+'の ひみつ</b><small>しゅっしん：'+esc(storyText(pf.from))+'<br>せいかく：'+esc(storyText(pf.sei))+'<br>ゆめ：'+esc(storyText(pf.yume))+'<br>にがて：'+esc(storyText(pf.niga))+'<br>'+esc(storyText(pf.story))+'</small></div>';
  so.ch.forEach(function(c,i){var un=storyUnlocked(i),rd=storyRead(ST.animal,i);
   var lock=ST.stage<i+1?('ステージ '+(i+1)+' に なると よめるよ'):('まえの おはなしを よむと あくよ');
-  h+='<button class="gc" '+(un?'data-story="'+i+'"':'disabled style="opacity:.55"')+'><i>'+(un?c.i:'🔒')+'</i><span><b>'+(i+1)+'わ「'+esc(c.t)+'」</b><small>'+(un?(rd?'よんだ ✓ ・ おもいで '+c.keep[0]+' '+esc(c.keep[1]):'ぼうけんに いこう！ ⭐+4'):lock)+'</small></span>'+(rd?'<span style="margin-left:auto;font-size:24px">✅</span>':'')+'</button>'});
+  h+='<button class="gc" '+(un?'data-story="'+i+'"':'disabled style="opacity:.55"')+'><i>'+(un?c.i:'🔒')+'</i><span><b>'+(i+1)+'わ「'+esc(c.t)+'」</b><small>'+(un?(rd?'よんだ ✓ ・ おもいで '+c.keep[0]+' '+esc(c.keep[1]):'ぼうけんに いこう！ ⭐+4'):lock)+'</small></span>'+(rd?'<span class="sheetstamp">よんだ 💮</span>':'')+'</button>'});
  h+='<div class="note" style="margin-top:12px;font-size:15px;font-weight:800;opacity:1">🎁 おもいで コレクション（'+ST.story.keep.length+' / 44）</div>';
  if(ST.story.keep.length){h+='<div class="keepgrid">'+ST.story.keep.map(function(k){var pp=k.split(':'),cc=STORIES[pp[0]]&&STORIES[pp[0]].ch[+pp[1]];return cc?'<span class="keepchip">'+cc.keep[0]+' '+esc(cc.keep[1])+'</span>':''}).join('')+'</div>'}
  else h+='<div class="note">おはなしを よむと おもいでが もらえるよ</div>';
@@ -1931,14 +1956,18 @@ function startStory(ci){
  closeSheet();GT++;var tk=GT;$('#game').classList.add('on');
  $('#gt').textContent='📖 '+(ci+1)+'わ「'+c.t+'」';$('#gsc').textContent='⭐ '+ST.stars;
  var b=$('#gbody');b.style.background=c.bg;
- var choices=[];
- function dots(step){var h='<div class="stdots">';for(var i=0;i<4;i++)h+='<span class="'+(i<=step?'on':'')+'"></span>';return h+'</div>'}
+ var choices=[],firstRead=!storyRead(ST.animal,ci);
+ function dots(step){var h='<div class="stdots">';for(var i=0;i<c.sc.length+2;i++)h+='<span class="'+(i<=step?'on':'')+'"></span>';return h+'</div>'}
+ function hearts(){var scn=b.querySelector('.stscene');if(!scn)return;for(var i=0;i<5;i++){(function(i){setTimeout(function(){if(!alive(tk)||!scn.isConnected)return;var d=document.createElement('div');d.className='stheart';d.textContent=i%2?'💖':'💗';d.style.left=(36+Math.random()*28)+'%';d.style.bottom='16%';scn.appendChild(d);setTimeout(function(){d.remove()},1250)},i*110)})(i)}}
  function scene(emoji,mood,text,btns,step){
   if(!alive(tk))return;
   var h='<div class="stw"><div class="stscene"><div class="stbg">'+emoji+'</div><div class="stpet">'+poyo(ST,mood)+'</div></div>';
-  h+='<div class="stcard">'+esc(storyText(text))+'</div>'+btns+dots(step)+'</div>';
+  h+='<div class="stcard"></div>'+btns+dots(step)+'</div>';
   b.innerHTML=h;
-  say(storyText(text))}
+  var full=storyText(text),card=b.querySelector('.stcard'),chars=Array.from(full),ti=0;
+  if(card){card.onclick=function(){ti=chars.length;card.textContent=full};
+   var tw=setInterval(function(){if(!alive(tk)||!card.isConnected){clearInterval(tw);return}ti++;card.textContent=chars.slice(0,ti).join('');if(ti>=chars.length)clearInterval(tw)},26)}
+  say(full)}
  function intro(){
   scene(c.i,'happy2',c.intro,'<div class="stch" style="grid-template-columns:1fr"><button id="stGo">ぼうけんに いく！ ▶</button></div>',0);
   var g=b.querySelector('#stGo');if(g)g.onclick=function(){ac();boing();showScene(0)}}
@@ -1952,23 +1981,23 @@ function startStory(ci){
   scene(sc[0],'happy',sc[1],'<div class="stch"><button data-ch="0">'+esc(sc[2])+'</button><button data-ch="1">'+esc(sc[4])+'</button></div>',si+1);
   b.querySelectorAll('[data-ch]').forEach(function(btn){btn.onclick=function(){ac();var ch=+btn.dataset.ch;choices.push(ch);
    tone(760,.15,'triangle',.12);setTimeout(function(){tone(990,.18,'triangle',.1)},120);
-   scene(sc[0],'love',sc[ch===0?3:5],'<div class="stch" style="grid-template-columns:1fr"><button id="stNext">つぎへ ▶</button></div>',si+1);
+   scene(sc[0],'love',sc[ch===0?3:5]+(firstRead?'　💖 なかよし +1':'　💖'),'<div class="stch" style="grid-template-columns:1fr"><button id="stNext">つぎへ ▶</button></div>',si+1);hearts();
    var nx=b.querySelector('#stNext');if(nx)nx.onclick=function(){ac();boing();if(si+1<c.sc.length)showScene(si+1);else ending()}}})}
  function ending(){
   if(!alive(tk))return;
   var first=!storyRead(ST.animal,ci),key=storyKey(ST.animal)+':'+ci;
   if(first){ST.story.read[key]=choices.join('');
    if(ST.story.keep.indexOf(key)<0)ST.story.keep.push(key);
-   ST.stars+=4;stat('story');save();
+   ST.stars+=4;ST.aff+=choices.length;stat('story');save();
    $('#gsc').textContent='⭐ '+ST.stars;
    confetti(34);arp([523,659,784,1047]);
    misDone('x');reqEvent('explore');gain('story',2);drawUI()}
-  var h='<div class="stw"><div class="stscene" style="text-align:center"><div class="stkeep">'+c.keep[0]+'</div>';
+  var h='<div class="stw"><div class="stscene" style="text-align:center"><div class="ststamp"><span>'+c.keep[0]+'</span><b>よんだ！</b></div><div class="stkeep">'+c.keep[0]+'</div>';
   h+='<div style="font-size:20px;font-weight:800;text-shadow:0 2px 0 #fff">'+esc(c.keep[1])+'</div>';
   h+='<div class="stpet" style="width:44%">'+poyo(ST,'wow')+'</div></div>';
   var ex2=storyExtra(ST.animal,ci);
-  h+='<div class="stcard">'+esc(storyText(c.end))+(ex2?'<br><span style="font-size:15px;opacity:.85">あとがき：'+esc(storyText(ex2[1]))+'</span>':'')+'<br><b>'+(first?'🎁 おもいでと ⭐+4 ゲット！':'また よんでくれて ありがとう 💖')+'</b></div>';
-  h+='<div class="stch"><button id="stList">📖 ものがたりに もどる</button><button id="stHome">🏠 おうちに かえる</button></div>'+dots(3)+'</div>';
+  h+='<div class="stcard">'+esc(storyText(c.end))+(ex2?'<br><span style="font-size:15px;opacity:.85">あとがき：'+esc(storyText(ex2[1]))+'</span>':'')+'<br><b>'+(first?'🎁 おもいでと ⭐+4、💖 なかよし +'+(choices.length+2)+' ゲット！':'また よんでくれて ありがとう 💖')+'</b></div>';
+  h+='<div class="stch"><button id="stList">📖 ものがたりに もどる</button><button id="stHome">🏠 おうちに かえる</button></div>'+dots(c.sc.length+1)+'</div>';
   b.innerHTML=h;say(storyText(c.end));
   var li=b.querySelector('#stList');if(li)li.onclick=function(){GT++;$('#game').classList.remove('on');b.style.background='';drawUI();storySheet()};
   var ho=b.querySelector('#stHome');if(ho)ho.onclick=function(){GT++;$('#game').classList.remove('on');b.style.background='';drawUI();
@@ -2024,9 +2053,11 @@ function roomScore(){var cats={},items={},sc=ST.placed.length*10;
 function missionSheet(){
  var M=[['f','🍙','ごはんを あげる'],['c','🛁','おふろに はいる'],['g','🎈','ゲームで あそぶ'],['x','🧭','たんけんに いく'],['r','💗','なでなで する'],['d2','🎀','きせかえ・おへやを かざる'],['a','🤗','ふれあい・おともだちと あそぶ'],['q','💌','おねがいを かなえる']];
  var h='<div class="statline"><span>🔥 れんぞく '+ST.streak+'にち</span><span>📅 あそんだ ひ '+ST.days.length+'にち</span><span>⭐ '+ST.stars+'</span></div>';
+ h+='<div class="sysrow"><button class="miniBtn main" data-sys="badges">🏅 バッジ・なかよし</button><button class="miniBtn main" data-sys="photo">📸 しゃしん</button></div>';
  var _ft=fortuneToday();h+='<div class="note" style="font-weight:800;opacity:1">🔮 きょうの うらない '+'⭐'.repeat(_ft.stars)+'</div><div class="careline" style="font-size:15px">ラッキーカラー： '+_ft.col[0]+' '+_ft.col[1]+' ／ ラッキーアイテム： '+_ft.item+'<br>'+_ft.word+'</div>';
  var _stamps='';for(var _di=6;_di>=0;_di--){var _dd=new Date();_dd.setDate(_dd.getDate()-_di);var _ds=_dd.getFullYear()+'-'+(_dd.getMonth()+1)+'-'+_dd.getDate();var _on=ST.days.indexOf(_ds)>=0;_stamps+='<div class="stamp'+(_on?' on':'')+(_di===0?' today':'')+'"><i>'+(_on?'🌸':'・')+'</i>'+(_dd.getMonth()+1)+'/'+_dd.getDate()+'</div>'}
  h+='<div class="note" style="font-weight:800;opacity:1">📅 スタンプカード（さいきん 7にち）</div><div class="stampcard">'+_stamps+'</div>';
+ h+=loginCalHtml()+xmasHtml();
  var rd=reqDef();
  h+='<div class="note" style="font-size:15px;font-weight:800;opacity:1">💌 きょうの おねがい（'+Math.min(ST.req.n+(rd?1:0),3)+' / 3）</div>';
  if(rd)h+='<div class="careline" style="font-size:16px">'+rd.i+' 「'+rd.t+'」<br><small>かなえると ⭐+3</small></div>';
@@ -2043,8 +2074,125 @@ function missionSheet(){
  sorted.forEach(function(q){var done=ST.questDone.indexOf(q.id)>=0,v=Math.min(q.v(),q.goal),ready=!done&&q.v()>=q.goal;
   h+='<div class="qcard'+(done?' doneq':'')+'"><i>'+q.i+'</i><span style="flex:1;min-width:0"><b>'+q.t+'</b><small>'+v+' / '+q.goal+' ・ ごほうび ⭐'+q.rw+(done?' ・ クリアずみ ✓':'')+'</small><span class="gbar" style="display:block;margin:4px 0 0"><i style="width:'+Math.round(v/q.goal*100)+'%"></i></span></span>'+(ready?'<button class="claim" data-claim="'+q.id+'">うけとる</button>':'')+'</div>'});
  openSheet('ミッション・クエスト',h);
- var mc=$('#misCap');if(mc)mc.onclick=function(){capsuleSheet()};
+ var mc=$('#misCap');if(mc)mc.onclick=function(){capsuleSheet()};wireSys(missionSheet);
  $('#sb').querySelectorAll('[data-claim]').forEach(function(b){b.onclick=function(){if(claimQuest(b.dataset.claim))missionSheet()}})}
+
+
+/* ---------- systems: login calendar / badges / affection / christmas / photo ---------- */
+var AFF_TITLES=['はじめまして','なかよし','だいすき','ベストフレンド','かぞくみたい','こころの ともだち'];
+var AFF_RW=[0,3,5,8,12,20];
+function affTitle(l){return AFF_TITLES[clamp(typeof l==='number'?l:lvl(),0,5)]}
+function affClaimable(){var r=[];for(var i=1;i<=lvl();i++)if(ST.affClaimed.indexOf(i)<0)r.push(i);return r}
+function claimAff(l){if(l<1||l>lvl()||ST.affClaimed.indexOf(l)>=0)return false;ST.affClaimed.push(l);ST.stars+=AFF_RW[l];save();confetti(20);arp([659,784,988]);bubble('「'+affTitle(l)+'」に なったよ！ ⭐+'+AFF_RW[l]);drawUI();return true}
+var LOGIN_MILE=[[7,10,'🎁'],[14,20,'🎀'],[28,40,'👑']];
+function loginInfo(){var total=Math.max(1,ST.days.length),cycle=Math.floor((total-1)/28),day=(total-1)%28+1;
+ if(ST.loginCal.cycle!==cycle){ST.loginCal.cycle=cycle;ST.loginCal.claimed=[]}
+ return{total:total,cycle:cycle,day:day}}
+function loginClaimable(){var li=loginInfo();return LOGIN_MILE.filter(function(m){return li.day>=m[0]&&ST.loginCal.claimed.indexOf(m[0])<0})}
+function claimLogin(d){var m=null;LOGIN_MILE.forEach(function(x){if(x[0]===d)m=x});
+ if(!m||loginInfo().day<d||ST.loginCal.claimed.indexOf(d)>=0)return false;
+ ST.loginCal.claimed.push(d);ST.stars+=m[1];save();confetti(26);arp([523,659,784,1047]);
+ bubble('ログイン '+d+'にち たっせい！ ⭐+'+m[1]);drawUI();return true}
+function loginCalHtml(){var li=loginInfo(),h='<div class="note" style="font-weight:800;opacity:1">📆 ログイン カレンダー（'+li.day+' / 28にち ・ れんぞく '+ST.streak+'にち）</div><div class="calgrid">';
+ for(var d=1;d<=28;d++){var mile=LOGIN_MILE.filter(function(m){return m[0]===d})[0],got=ST.loginCal.claimed.indexOf(d)>=0;
+  h+='<div class="calcell'+(d<=li.day?' on':'')+(mile?' mile':'')+(got?' got':'')+'"><i>'+(got?'✅':(mile?mile[2]:(d<=li.day?'🌸':'・')))+'</i>'+d+'にち</div>'}
+ h+='</div><div class="sysrow">';
+ LOGIN_MILE.forEach(function(m){var got=ST.loginCal.claimed.indexOf(m[0])>=0,ready=!got&&li.day>=m[0];
+  h+=ready?'<button class="miniBtn main" data-sys="login'+m[0]+'">'+m[2]+' '+m[0]+'にち ⭐'+m[1]+' うけとる</button>'
+   :'<span class="keepchip'+(got?'':' lock')+'">'+m[2]+' '+m[0]+'にち ⭐'+m[1]+(got?' ✓':'')+'</span>'});
+ return h+'</div>'}
+function careTotal(){var s=ST.stats||{};return (s.feed||0)+(s.bath||0)+(s.game||0)+(s.explore||0)+(s.rub||0)+(s.dress||0)+(s.room||0)+(s.friend||0)+(s.request||0)+(s.story||0)}
+function treTotal(){var n=0;AREAS.forEach(function(A){n+=(ST.tre[A.id]||[]).length});return n}
+function dexCount(){syncDexSeen();var n=stageSeen('',0)?1:0;Object.keys(ANIMALS).forEach(function(k){if(stageSeen(k,0))n++});return n}
+var BADGES=[
+ {id:'care30',i:'🌱',t:'おせわ 30かい',goal:30,rw:8,v:careTotal},
+ {id:'care100',i:'🌿',t:'おせわ 100かい',goal:100,rw:15,v:careTotal},
+ {id:'care300',i:'🌳',t:'おせわ 300かい',goal:300,rw:30,v:careTotal},
+ {id:'aff3',i:'💗',t:'なかよしど Lv3',goal:3,rw:10,v:lvl},
+ {id:'aff5',i:'💖',t:'なかよしど Lv5',goal:5,rw:25,v:lvl},
+ {id:'stage4',i:'✨',t:'きらきらに そだてる',goal:4,rw:20,v:function(){return ST.stage}},
+ {id:'roomB',i:'🏠',t:'おへや スコア Bランク',goal:120,rw:12,v:function(){return roomScore().score}},
+ {id:'roomS',i:'👑',t:'おへや スコア Sランク',goal:260,rw:30,v:function(){return roomScore().score}},
+ {id:'dex5',i:'📚',t:'ずかん 5しゅるい',goal:5,rw:12,v:dexCount},
+ {id:'dex11',i:'🦁',t:'ずかん コンプリート',goal:11,rw:40,v:dexCount},
+ {id:'tre10',i:'🎁',t:'たからもの 10こ',goal:10,rw:15,v:treTotal},
+ {id:'tre21',i:'💎',t:'たからもの ぜんぶ',goal:21,rw:35,v:treTotal},
+ {id:'friend3',i:'🤝',t:'おともだち 3にん',goal:3,rw:10,v:function(){return ST.friends.length}},
+ {id:'streak7',i:'🔥',t:'れんぞく 7にち',goal:7,rw:15,v:function(){return ST.streak}},
+ {id:'days28',i:'📆',t:'あそんだ ひ 28にち',goal:28,rw:25,v:function(){return ST.days.length}},
+ {id:'story20',i:'📖',t:'ものがたり 20わ',goal:20,rw:20,v:function(){return storyTotal()}},
+ {id:'photo5',i:'📸',t:'しゃしん 5まい',goal:5,rw:10,v:function(){return ST.photo.n}},
+ {id:'xmas3',i:'🎄',t:'クリスマス プレゼント 3かい',goal:3,rw:15,v:function(){return ST.xmas.n}}];
+function badgeClaimable(){return BADGES.filter(function(b){return ST.badges.indexOf(b.id)<0&&b.v()>=b.goal})}
+function claimBadge(id){var b=null;BADGES.forEach(function(x){if(x.id===id)b=x});
+ if(!b||ST.badges.indexOf(id)>=0||b.v()<b.goal)return false;
+ ST.badges.push(id);ST.stars+=b.rw;save();confetti(24);arp([523,659,784,1047]);
+ bubble('バッジ ゲット！ '+b.i+' ⭐+'+b.rw);drawUI();return true}
+function badgeSheet(){
+ var l=lvl(),h='<div class="note" style="font-size:15px;font-weight:800;opacity:1">❤️ なかよしど Lv'+l+'「'+affTitle()+'」</div>';
+ h+='<div class="careline">'+AFF_TITLES.map(function(t,i){return (i<=l?'💗':'🤍')+' Lv'+i+' '+t}).join('<br>')+'</div>';
+ if(l<5)h+=growBar('つぎの なかよしどまで',ST.aff-AFF[l],AFF[l+1]-AFF[l]);
+ h+='<div class="sysrow">';
+ for(var i=1;i<=5;i++){var got=ST.affClaimed.indexOf(i)>=0,ready=!got&&l>=i;
+  h+=ready?'<button class="miniBtn main" data-sys="aff'+i+'">Lv'+i+' ⭐'+AFF_RW[i]+' うけとる</button>'
+   :'<span class="keepchip'+(got?'':' lock')+'">Lv'+i+' ⭐'+AFF_RW[i]+(got?' ✓':'')+'</span>'}
+ h+='</div><div class="note" style="margin-top:12px;font-size:15px;font-weight:800;opacity:1">🏅 バッジ（'+ST.badges.length+' / '+BADGES.length+'）</div>';
+ var sorted=BADGES.slice().sort(function(a,b){function r(x){if(ST.badges.indexOf(x.id)>=0)return 2;return x.v()>=x.goal?0:1}return r(a)-r(b)});
+ sorted.forEach(function(b){var done=ST.badges.indexOf(b.id)>=0,v=Math.min(b.v(),b.goal),ready=!done&&b.v()>=b.goal;
+  h+='<div class="qcard'+(done?' doneq':'')+'"><i>'+b.i+'</i><span style="flex:1;min-width:0"><b>'+b.t+'</b><small>'+v+' / '+b.goal+' ・ ごほうび ⭐'+b.rw+(done?' ・ ゲットずみ ✓':'')+'</small><span class="gbar" style="display:block;margin:4px 0 0"><i style="width:'+Math.round(v/b.goal*100)+'%"></i></span></span>'+(ready?'<button class="claim" data-sys="badge:'+b.id+'">うけとる</button>':'')+'</div>'});
+ openSheet('バッジ・なかよし',h);wireSys(badgeSheet)}
+function isXmas(){return new Date().getMonth()===11||/[?&]xmas=1/.test(location.search)}
+function xmasReady(){return isXmas()&&ST.xmas.d!==today()}
+function drawSnow(){var el=$('#snow');if(!el)return;var on=isXmas();el.classList.toggle('on',on);
+ if(on&&!el.children.length){var h='';for(var i=0;i<26;i++)h+='<span style="left:'+(i*37%100)+'%;font-size:'+(12+i%3*6)+'px;animation-duration:'+(4+i%5)+'s;animation-delay:-'+(i%7)+'s">❄</span>';el.innerHTML=h}}
+function claimXmas(){if(!xmasReady())return false;ST.xmas.d=today();ST.xmas.n++;
+ var msg;if(ST.xmas.n===1&&!ST.own['hat:santa']){ST.own['hat:santa']=1;msg='サンタぼうし ゲット！ きせかえで つけよう'}
+ else if(ST.xmas.n===2&&!ST.own['bed🎄']){ST.own['bed🎄']=1;msg='クリスマスツリー ゲット！ おへやに おこう'}
+ else{var rw=3+parseInt(hashStr(today()),16)%6;ST.stars+=rw;msg='クリスマス プレゼント ⭐+'+rw}
+ save();confetti(30);arp([659,784,988,1175]);bubble('🎄 '+msg);drawUI();return true}
+function xmasHtml(){if(!isXmas())return '';
+ var h='<div class="note" style="font-weight:800;opacity:1">🎄 クリスマス イベント</div><div class="careline">ゆきが ふってるよ！ まいにち 1かい プレゼントが もらえるよ（いままで '+ST.xmas.n+'かい）</div><div class="sysrow">';
+ h+=xmasReady()?'<button class="miniBtn main" data-sys="xmas">🎁 きょうの プレゼントを あける</button>'
+  :'<span class="keepchip">🎁 きょうの プレゼントは もらったよ ✓ また あした</span>';
+ return h+'</div>'}
+function photoSvg(){var w=WALL[ST.room.wall]||WALL[0],f=FLOOR[ST.room.floor]||FLOOR[0];
+ var s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">';
+ s+='<rect width="800" height="400" fill="'+w[0]+'"/><rect y="400" width="800" height="200" fill="'+f[0]+'"/>';
+ if(isXmas())for(var i=0;i<18;i++)s+='<text x="'+(i*47%780)+'" y="'+(40+i*53%340)+'" font-size="26" fill="#ffffff">❄</text>';
+ (ST.placed||[]).forEach(function(it){s+='<text x="'+Math.round(it.x*8)+'" y="'+Math.round(it.y*6)+'" font-size="'+Math.round(58*(it.s||1))+'" text-anchor="middle">'+esc(it.e)+'</text>'});
+ var px=Math.round((ST.petX||50)*8-180);
+ s+=poyo(ST,'happy2').replace('<svg ','<svg x="'+px+'" y="190" width="360" height="360" ');
+ s+='<rect x="8" y="8" width="784" height="584" fill="none" stroke="#ff8fb1" stroke-width="14" rx="36"/>';
+ s+='<text x="400" y="572" font-size="30" font-weight="bold" text-anchor="middle" fill="#7a4a63" font-family="sans-serif">'+esc(ST.name||'ぽよ')+' ・ '+esc(affTitle())+' ・ '+esc(today())+'</text></svg>';
+ return s}
+function downloadPhoto(){var svg=photoSvg();
+ function saveBlob(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800)}
+ try{var img=new Image(),url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}));
+  img.onload=function(){try{var c=document.createElement('canvas');c.width=800;c.height=600;c.getContext('2d').drawImage(img,0,0,800,600);
+   URL.revokeObjectURL(url);
+   if(c.toBlob)c.toBlob(function(b){if(b)saveBlob(b,'poyo-photo.png');else saveBlob(new Blob([svg],{type:'image/svg+xml'}),'poyo-photo.svg')},'image/png');
+   else saveBlob(new Blob([svg],{type:'image/svg+xml'}),'poyo-photo.svg')}catch(e){saveBlob(new Blob([svg],{type:'image/svg+xml'}),'poyo-photo.svg')}};
+  img.onerror=function(){URL.revokeObjectURL(url);saveBlob(new Blob([svg],{type:'image/svg+xml'}),'poyo-photo.svg')};
+  img.src=url}catch(e){saveBlob(new Blob([svg],{type:'image/svg+xml'}),'poyo-photo.svg')}}
+function takePhoto(){ST.photo.n++;ST.photo.album.unshift({d:today(),name:ST.name||'ぽよ',stage:ST.stage,title:affTitle(),score:roomScore().score});
+ ST.photo.album=ST.photo.album.slice(0,12);save();confetti(16);arp([784,988]);bubble('📸 パチリ！ しゃしんを とったよ');drawUI()}
+function photoSheet(){var h='<div class="photoframe">'+photoSvg()+'</div>';
+ h+='<div class="note">'+esc(ST.name||'ぽよ')+'の しゃしん（いままで '+ST.photo.n+'まい）</div>';
+ h+='<div class="sysrow"><button class="miniBtn main" id="phTake">📸 しゃしんを とる</button><button class="miniBtn main" id="phDl">⬇️ がぞうを ほぞん</button></div>';
+ if(ST.photo.album.length){h+='<div class="note" style="margin-top:10px;font-weight:800;opacity:1">🖼️ しゃしん アルバム</div>';
+  ST.photo.album.forEach(function(p){h+='<div class="trecard"><b>📸 '+esc(p.name)+'（'+esc(p.title)+'）</b><small>'+esc(p.d)+' ・ おへや スコア '+p.score+'</small></div>'})}
+ openSheet('しゃしん',h);
+ $('#phTake').onclick=function(){takePhoto();photoSheet()};
+ $('#phDl').onclick=function(){downloadPhoto();bubble('がぞうを ほぞん するよ')}}
+function sysAlert(){if(xmasReady())return '🎁';if(loginClaimable().length||badgeClaimable().length||affClaimable().length)return '🏅';return ''}
+function wireSys(rerender){$('#sb').querySelectorAll('[data-sys]').forEach(function(b){b.onclick=function(){var k=b.dataset.sys,ok=false;
+ if(k.indexOf('login')===0)ok=claimLogin(+k.slice(5));
+ else if(k.indexOf('badge:')===0)ok=claimBadge(k.slice(6));
+ else if(k.indexOf('aff')===0)ok=claimAff(+k.slice(3));
+ else if(k==='xmas')ok=claimXmas();
+ else if(k==='badges'){badgeSheet();return}
+ else if(k==='photo'){photoSheet();return}
+ if(ok&&rerender)rerender()}})}
 
 /* album : growth roadmap + dex */
 function growBar(label,cur,max){cur=clamp(cur,0,max);var pct=max>0?Math.round(cur/max*100):0;return '<div style="text-align:left;font-size:12px;font-weight:800">'+esc(label)+' '+cur+' / '+max+'</div><div class="gbar"><i style="width:'+pct+'%"></i></div>'}
@@ -2092,6 +2240,8 @@ function album(){syncDexSeen();
  var _rs2=roomScore();h+='<div class="careline">🏠 おへや スコア '+_rs2.score+'（ランク '+_rs2.rank+'）</div>';
  h+=growBar('🎨 かべがみ・ゆか',Object.keys(ST.own).filter(function(k){return /^wall\d+$/.test(k)||/^floor\d+$/.test(k)}).length+2,WALL.length+FLOOR.length);
  h+='<div class="note">おいてる かざり '+ST.placed.length+' / 16こ ／ おねがい クリア '+ST.stats.request+'かい</div>';
+ h+='<button class="big alt" id="albBadge">🏅 バッジ・なかよし（'+ST.badges.length+' / '+BADGES.length+'）</button>';
+ h+='<button class="big alt" id="albPhoto">📸 しゃしん（'+ST.photo.n+'まい）</button>';
  h+='<button class="big alt" id="albCap">🎁 ごほうび カプセル ⭐10</button>';
  h+='<div class="note" style="margin-top:12px">あそんだ ひ：'+ST.days.length+'にち ／ あつめた もの：'+Object.keys(ST.own).length+'こ</div>';
  h+='<button class="big alt" id="openFriends">🤝 おともだちコード （'+ST.friends.length+'にん）</button>';
@@ -2101,6 +2251,8 @@ function album(){syncDexSeen();
  var asb=$('#albStory');if(asb)asb.onclick=function(){storySheet()};
  var of=$('#openFriends');if(of)of.onclick=function(){friendSheet()};
  var ac2=$('#albCap');if(ac2)ac2.onclick=function(){capsuleSheet()};
+ var ab=$('#albBadge');if(ab)ab.onclick=function(){badgeSheet()};
+ var ap=$('#albPhoto');if(ap)ap.onclick=function(){photoSheet()};
  var n=$('#newegg');if(n)n.onclick=function(){ST.name='';ST.stage=0;ST.taps=0;ST.gp=0;ST.form='';ST.animal='';ST.acts={f:0,c:0,p:0};ST.fav=Math.floor(Math.random()*FOODS.length);ST.seen=[];ST.n={f:3,c:3,e:3,m:3};ST.sleep=false;ST.shiny=false;closeSheet();askName();drawUI()}}
 
 /* ---------- friend codes ---------- */
@@ -2305,6 +2457,6 @@ if(!ST.name)askName();
 drawUI();
 idleLoop();
 scheduleFriend(22000+Math.random()*18000);
-window.__p={get ST(){return ST},get SET(){return SET},get friend(){return friend},get bgmOn(){return bgmOn},eat:eat,checkGrow:checkGrow,gain:gain,hatch:hatch,menu:menu,scrub:scrub,drawUI:drawUI,finish:finish,tick:tick,poyo:poyo,trick:trick,spawnFriend:spawnFriend,friendLeave:friendLeave,friendTap:friendTap,interact:interact,misDone:misDone,startExplore:startExplore,exploreSheet:exploreSheet,missionSheet:missionSheet,AREAS:AREAS,ANIMALS:ANIMALS,bgmStart:bgmStart,bgmStop:bgmStop,bgmUpdate:bgmUpdate,voiceProfile:voiceProfile,exploreFriendSvg:exploreFriendSvg,friendSheet:friendSheet,makeFriendCode:makeFriendCode,parseFriendCode:parseFriendCode,visitFriend:visitFriend,album:album,syncDexSeen:syncDexSeen,recordStage:recordStage,HAT:HAT,FACE:FACE,NECK:NECK,BODY:BODY,HAND:HAND,WALL:WALL,FLOOR:FLOOR,DEC3:DEC3,WEARCAT:WEARCAT,QUESTS:QUESTS,REQUESTS:REQUESTS,dressSheet:dressSheet,roomSheet:roomSheet,capsuleSheet:capsuleSheet,capsulePool:capsulePool,addPlaced:addPlaced,drawPlaced:drawPlaced,selectPlaced:selectPlaced,startWearMove:startWearMove,startPetMove:startPetMove,reqEvent:reqEvent,claimQuest:claimQuest,wearOwnedCount:wearOwnedCount,decoOwnedCount:decoOwnedCount,dayCheck:dayCheck,unlockBgm:function(){bgmUnlocked=true;bgmUpdate()},fitFor:fitFor,cleanName:cleanName,renameSheet:renameSheet,showNamePick:showNamePick,REC:REC,setFx:setFx,idleLoop:idleLoop,STORIES:STORIES,startStory:startStory,storySheet:storySheet,storyTotal:storyTotal,storyCount:storyCount,storyUnlocked:storyUnlocked,LIFE:LIFE,TRAITS:TRAITS,FOODS:FOODS};
+window.__p={get ST(){return ST},get SET(){return SET},get friend(){return friend},get bgmOn(){return bgmOn},eat:eat,checkGrow:checkGrow,gain:gain,hatch:hatch,menu:menu,scrub:scrub,drawUI:drawUI,finish:finish,tick:tick,poyo:poyo,trick:trick,spawnFriend:spawnFriend,friendLeave:friendLeave,friendTap:friendTap,interact:interact,misDone:misDone,startExplore:startExplore,exploreSheet:exploreSheet,missionSheet:missionSheet,AREAS:AREAS,ANIMALS:ANIMALS,bgmStart:bgmStart,bgmStop:bgmStop,bgmUpdate:bgmUpdate,voiceProfile:voiceProfile,exploreFriendSvg:exploreFriendSvg,friendSheet:friendSheet,makeFriendCode:makeFriendCode,parseFriendCode:parseFriendCode,visitFriend:visitFriend,album:album,syncDexSeen:syncDexSeen,recordStage:recordStage,HAT:HAT,FACE:FACE,NECK:NECK,BODY:BODY,HAND:HAND,WALL:WALL,FLOOR:FLOOR,DEC3:DEC3,WEARCAT:WEARCAT,QUESTS:QUESTS,REQUESTS:REQUESTS,dressSheet:dressSheet,roomSheet:roomSheet,capsuleSheet:capsuleSheet,capsulePool:capsulePool,addPlaced:addPlaced,drawPlaced:drawPlaced,selectPlaced:selectPlaced,startWearMove:startWearMove,startPetMove:startPetMove,reqEvent:reqEvent,claimQuest:claimQuest,wearOwnedCount:wearOwnedCount,decoOwnedCount:decoOwnedCount,dayCheck:dayCheck,unlockBgm:function(){bgmUnlocked=true;bgmUpdate()},fitFor:fitFor,cleanName:cleanName,renameSheet:renameSheet,showNamePick:showNamePick,REC:REC,setFx:setFx,idleLoop:idleLoop,STORIES:STORIES,startStory:startStory,storySheet:storySheet,storyTotal:storyTotal,storyCount:storyCount,storyUnlocked:storyUnlocked,LIFE:LIFE,TRAITS:TRAITS,FOODS:FOODS,badgeSheet:badgeSheet,photoSheet:photoSheet,loginInfo:loginInfo,isXmas:isXmas,affTitle:affTitle,BADGES:BADGES,claimLogin:claimLogin,claimBadge:claimBadge,claimAff:claimAff,claimXmas:claimXmas,takePhoto:takePhoto};
 })();
 </script></body></html>
