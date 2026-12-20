@@ -434,6 +434,34 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .stamp.on{background:#ffe9f1;border-color:#ff8fb1}
 .stamp.today{outline:3px solid #ffd36b}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+
+/* usability 2026-12-20 */
+button{-webkit-tap-highlight-color:transparent}
+#bar{grid-template-columns:repeat(4,1fr);gap:7px;padding:6px 9px calc(env(safe-area-inset-bottom) + 9px)}
+#bar button{min-height:58px;font-size:12.5px;border-radius:19px}
+#bar button i{font-size:27px}
+.rb{width:54px;height:54px}
+#sx{width:56px;height:56px;flex:none}
+#needs{gap:7px}.nd{min-height:48px;display:flex;flex-direction:column;justify-content:center}
+#misbar{min-height:48px}.mch{display:flex;flex-direction:column;justify-content:center}
+.tabs button{min-height:50px;font-size:14px}
+.chip{min-height:76px}
+.miniBtn{min-height:48px;padding:10px 15px;font-size:14px}
+#arrangebar{gap:7px;padding:9px}
+#arrangebar button{min-height:48px;padding:10px 14px;font-size:14px}
+#reqpill{min-height:44px;padding:9px 13px;font-size:13px}
+.coordrow .slotb{min-height:52px}
+.qcard .claim{min-height:48px;padding:12px 16px}
+.gc{min-height:72px}
+.big{min-height:56px}
+#sheet{max-height:72%}
+#sh{padding-top:16px;position:relative;touch-action:none}
+#sh:before{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:52px;height:6px;border-radius:99px;background:#f0c9da}
+#sb{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.pitem{min-width:68px;min-height:68px}
+.pitem.sel{outline:4px dashed #ff8fb1;outline-offset:2px;background:rgba(255,255,255,.45)}
+button:focus-visible{outline:4px solid #6fb6ff;outline-offset:2px}
+@media(max-height:700px){#bar button{min-height:52px}#bar button i{font-size:24px}.nd{min-height:42px}}
 </style></head><body>
 <div id="app">
  <div id="top">
@@ -2458,5 +2486,19 @@ drawUI();
 idleLoop();
 scheduleFriend(22000+Math.random()*18000);
 window.__p={get ST(){return ST},get SET(){return SET},get friend(){return friend},get bgmOn(){return bgmOn},eat:eat,checkGrow:checkGrow,gain:gain,hatch:hatch,menu:menu,scrub:scrub,drawUI:drawUI,finish:finish,tick:tick,poyo:poyo,trick:trick,spawnFriend:spawnFriend,friendLeave:friendLeave,friendTap:friendTap,interact:interact,misDone:misDone,startExplore:startExplore,exploreSheet:exploreSheet,missionSheet:missionSheet,AREAS:AREAS,ANIMALS:ANIMALS,bgmStart:bgmStart,bgmStop:bgmStop,bgmUpdate:bgmUpdate,voiceProfile:voiceProfile,exploreFriendSvg:exploreFriendSvg,friendSheet:friendSheet,makeFriendCode:makeFriendCode,parseFriendCode:parseFriendCode,visitFriend:visitFriend,album:album,syncDexSeen:syncDexSeen,recordStage:recordStage,HAT:HAT,FACE:FACE,NECK:NECK,BODY:BODY,HAND:HAND,WALL:WALL,FLOOR:FLOOR,DEC3:DEC3,WEARCAT:WEARCAT,QUESTS:QUESTS,REQUESTS:REQUESTS,dressSheet:dressSheet,roomSheet:roomSheet,capsuleSheet:capsuleSheet,capsulePool:capsulePool,addPlaced:addPlaced,drawPlaced:drawPlaced,selectPlaced:selectPlaced,startWearMove:startWearMove,startPetMove:startPetMove,reqEvent:reqEvent,claimQuest:claimQuest,wearOwnedCount:wearOwnedCount,decoOwnedCount:decoOwnedCount,dayCheck:dayCheck,unlockBgm:function(){bgmUnlocked=true;bgmUpdate()},fitFor:fitFor,cleanName:cleanName,renameSheet:renameSheet,showNamePick:showNamePick,REC:REC,setFx:setFx,idleLoop:idleLoop,STORIES:STORIES,startStory:startStory,storySheet:storySheet,storyTotal:storyTotal,storyCount:storyCount,storyUnlocked:storyUnlocked,LIFE:LIFE,TRAITS:TRAITS,FOODS:FOODS,badgeSheet:badgeSheet,photoSheet:photoSheet,loginInfo:loginInfo,isXmas:isXmas,affTitle:affTitle,BADGES:BADGES,claimLogin:claimLogin,claimBadge:claimBadge,claimAff:claimAff,claimXmas:claimXmas,takePhoto:takePhoto};
+})();
+
+/* usability helpers */
+(function(){
+ function buzz(){try{if(navigator.vibrate)navigator.vibrate(12)}catch(e){}}
+ document.addEventListener('pointerdown',function(e){if(e.target.closest&&e.target.closest('button'))buzz()},{passive:true});
+ var sh=document.querySelector('#sh'),sheet=document.querySelector('#sheet'),y0=null;
+ if(sh&&sheet){
+  sh.addEventListener('pointerdown',function(e){if(e.target.closest('#sx'))return;y0=e.clientY;sh.setPointerCapture&&sh.setPointerCapture(e.pointerId)});
+  sh.addEventListener('pointermove',function(e){if(y0==null)return;var d=Math.max(0,e.clientY-y0);sheet.style.transform='translateY('+d+'px)'});
+  function end(e){if(y0==null)return;var d=e.clientY-y0;y0=null;sheet.style.transform='';if(d>70){var x=document.querySelector('#sx');x&&x.click()}}
+  sh.addEventListener('pointerup',end);sh.addEventListener('pointercancel',end);
+ }
+ document.addEventListener('dblclick',function(e){e.preventDefault()},{passive:false});
 })();
 </script></body></html>
